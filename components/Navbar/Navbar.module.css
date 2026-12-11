@@ -95,6 +95,14 @@
   cursor: pointer;
 }
 
+@media (min-width: 1200px) {
+  .container { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .brand { justify-self: start; }
+  .navigation { display: contents; }
+  .links { justify-content: center; }
+  .contact { justify-self: end; }
+}
+
 @media (max-width: 1199px) {
   .container { flex-wrap: wrap; justify-content: space-between; gap: 0; }
   .menuButton { display: inline-flex; }
