@@ -20,6 +20,15 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Sitemap
+
+`/sitemap.xml` includes every public page and generates service detail URLs from
+`serviceDetailsData`. Adding or removing a service in that registry updates the
+sitemap on the next build. `/robots.txt` advertises the sitemap to crawlers.
+
+Set `SITE_URL` to the live website origin (including `https://`) in the deployment
+environment before building. Local development defaults to `http://localhost:3000`.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

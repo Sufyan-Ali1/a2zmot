@@ -1,0 +1,43 @@
+.marquee {
+  position: relative;
+  padding: 40px var(--site-gutter, clamp(20px, 4vw, 48px));
+  border-bottom: 1px solid #edf1f5;
+  background: #fff;
+  color: #003b60;
+}
+.viewport { container-type: inline-size; max-width: var(--site-content-width, 1200px); margin-inline: auto; overflow: hidden; }
+.track { display: flex; width: max-content; animation: scroll var(--marquee-duration) linear infinite; }
+.group { display: flex; min-width: 100cqw; margin: 0; padding: 0; list-style: none; }
+.item {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 0 300px;
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+  padding: 8px 16px;
+  border-right: 1px solid #dce5ef;
+}
+.item:first-child { padding-left: 0; }
+.icon { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 12px; background: #eaf6fd; color: #0084d3; }
+.copy { min-width: 0; }
+.title { margin: 0; font-size: 0.9375rem; font-weight: 600; line-height: 24px; }
+.description { margin: 0; color: #596679; font-size: 0.875rem; line-height: 22px; }
+.marquee:hover .track, .marquee:focus-within .track, .marquee[data-paused="true"] .track { animation-play-state: paused; }
+.pause { position: absolute; z-index: 1; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pause:focus-visible { top: 4px; right: 24px; width: auto; height: auto; padding: 4px 10px; clip-path: none; border: 1px solid #0084d3; border-radius: 4px; background: #fff; color: #003b60; outline: 2px solid #0084d3; outline-offset: 2px; }
+@keyframes scroll { to { transform: translateX(-50%); } }
+@media (max-width: 767px) {
+  .marquee { padding: 24px var(--site-gutter, clamp(20px, 4vw, 48px)); }
+  .item { flex-basis: 320px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track { width: 100%; animation: none; }
+  .group { flex-wrap: wrap; width: 100%; min-width: 0; row-gap: 16px; }
+  .group[aria-hidden="true"], .pause { display: none; }
+  .item { flex: 1 1 320px; padding-left: 16px; }
+}
+
+.pause { transition: background-color 150ms ease, color 150ms ease; }
+.pause:hover { background: #087dbf; color: #fff; }
+@media (prefers-reduced-motion: reduce) { .pause { transition: none; } }

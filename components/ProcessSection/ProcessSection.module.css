@@ -1,0 +1,118 @@
+.header { max-width: 620px; margin-bottom: 56px; }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin: 0; padding: 0; list-style: none; }
+.step { position: relative; min-width: 0; }
+.step::before { position: absolute; top: 28px; right: -32px; left: 0; height: 2px; background: #dce5ef; content: ""; }
+.step:first-child::before { left: 140px; background: #087dbf; }
+.step:last-child::before { right: 50%; }
+.marker { position: relative; display: flex; align-items: center; gap: 16px; width: fit-content; padding-right: 40px; background: var(--process-background, #fff); }
+.number { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: #cbdbe3; color: #fff; font-size: 1.125rem; font-weight: 600; line-height: 24px; box-shadow: 0 3px 4px rgb(0 40 70 / 12%); }
+.first { background: #087dbf; }
+.animated .step:nth-child(n+2) .number {
+  --step-initial-color: #cbdbe3;
+  animation-duration: 8s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.animated .step:nth-child(n)::before,
+.animated .step:nth-child(n)::after {
+  background: linear-gradient(#087dbf, #087dbf) left center / 0% 100% no-repeat #dce5ef;
+  animation-duration: 8s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.animated .step:nth-child(2) .number { animation-name: completeSecond; }
+.animated .step:nth-child(3) .number { animation-name: completeThird; }
+.animated .step:nth-child(4) .number { animation-name: completeFourth; }
+.animated .step:nth-child(1)::before,
+.animated .step:nth-child(1)::after { animation-name: connectSecond; }
+.animated .step:nth-child(2)::before,
+.animated .step:nth-child(2)::after { animation-name: connectThird; }
+.animated .step:nth-child(3)::before,
+.animated .step:nth-child(3)::after { animation-name: connectFourth; }
+.animated .step:last-child::before { display: none; }
+@keyframes connectSecond {
+  0%, 10%, 100% { background-size: 0% 100%; }
+  22%, 95% { background-size: 100% 100%; }
+}
+@keyframes connectThird {
+  0%, 30%, 100% { background-size: 0% 100%; }
+  42%, 95% { background-size: 100% 100%; }
+}
+@keyframes connectFourth {
+  0%, 50%, 100% { background-size: 0% 100%; }
+  62%, 95% { background-size: 100% 100%; }
+}
+@keyframes completeSecond {
+  0%, 22%, 100% { background-color: var(--step-initial-color); }
+  27%, 95% { background-color: #087dbf; }
+}
+@keyframes completeThird {
+  0%, 42%, 100% { background-color: var(--step-initial-color); }
+  47%, 95% { background-color: #087dbf; }
+}
+@keyframes completeFourth {
+  0%, 62%, 100% { background-color: var(--step-initial-color); }
+  67%, 95% { background-color: #087dbf; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animated .step:nth-child(n+2) .number,
+  .animated .step:nth-child(n)::before,
+  .animated .step:nth-child(n)::after { animation: none; }
+}
+.icon { display: inline-flex; align-items: center; justify-content: center; width: 24px; color: #0081d5; }
+.icon svg { width: 24px; height: 24px; }
+.title { margin: 16px 0; font-size: 1.125rem; font-weight: 600; line-height: 26px; }
+.description { margin: 0; color: #596679; font-size: 1rem; line-height: 24px; }
+.highlightAll .step::before, .highlightAll .step::after { background: #087dbf; }
+.muted { --process-background: #f5f8fb; background: #f5f8fb; }
+.introduction { margin: 12px 0 0; color: #596679; font-size: 1.125rem; line-height: 1.6; }
+.cards { background: #eaf6fd; }
+.cards .header { max-width: 700px; }
+.cards .steps { gap: 24px; }
+.cards .step { padding: 24px; border: 1px solid #dce5ef; border-radius: 16px; background: #fff; box-shadow: 0 2px 3px rgb(0 40 70 / 4%); }
+.cards .step::before { z-index: 0; top: 32px; left: 100%; right: -25px; background: #acdafa; }
+.cards .step:last-child::before { display: none; }
+.cards .marker { justify-content: space-between; width: 100%; padding: 0; background: transparent; }
+.cards .number { width: 48px; height: 48px; font-size: .875rem; box-shadow: none; }
+.cards .title { font-size: .9375rem; }
+@media (max-width: 1023px) { .cards .step::before { display: none; } }
+@media (max-width: 639px) { .cards .step { display: block; } .cards .step::after { display: none; } .cards .marker { flex-direction: row; margin-bottom: 16px; } }
+@media (max-width: 1023px) {
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; }
+  .step:nth-child(2)::before { right: 50%; }
+  .step:nth-child(3)::before { left: 140px; }
+}
+@media (max-width: 639px) {
+  .header { margin-bottom: 32px; }
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .step { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 20px; }
+  .step::before { display: none; }
+  .step:not(:last-child)::after { position: absolute; top: 56px; bottom: -32px; left: 27px; width: 2px; background: #dce5ef; content: ""; }
+  .marker { grid-column: 1; grid-row: 1 / 3; flex-direction: column; gap: 12px; padding: 0; background: transparent; }
+  .icon { z-index: 1; padding-block: 4px; background: var(--process-background, #fff); }
+  .highlightAll .step:not(:last-child)::after { background: #087dbf; }
+  .title { grid-column: 2; margin: 0 0 8px; }
+  .description { grid-column: 2; }
+}
+
+@media (max-width: 639px) {
+  .animated .step:nth-child(n)::after {
+    background-size: 100% 0%;
+    background-position: center top;
+  }
+  .animated .step:nth-child(1)::after { animation-name: connectSecondVertical; }
+  .animated .step:nth-child(2)::after { animation-name: connectThirdVertical; }
+  .animated .step:nth-child(3)::after { animation-name: connectFourthVertical; }
+}
+@keyframes connectSecondVertical {
+  0%, 10%, 100% { background-size: 100% 0%; }
+  22%, 95% { background-size: 100% 100%; }
+}
+@keyframes connectThirdVertical {
+  0%, 30%, 100% { background-size: 100% 0%; }
+  42%, 95% { background-size: 100% 100%; }
+}
+@keyframes connectFourthVertical {
+  0%, 50%, 100% { background-size: 100% 0%; }
+  62%, 95% { background-size: 100% 100%; }
+}

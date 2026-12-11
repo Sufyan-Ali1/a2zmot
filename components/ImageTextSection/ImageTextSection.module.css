@@ -1,0 +1,65 @@
+.section { padding: 80px var(--site-gutter, clamp(20px, 4vw, 48px)); color: #093e5e; scroll-margin-top: 82px; }
+.blue { background: #eaf6fd; }
+.white { background: #fff; }
+.container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 64px; max-width: var(--site-content-width, 1200px); margin-inline: auto; }
+.visual { position: relative; isolation: isolate; min-width: 0; }
+.visual.withAccent::after {
+  position: absolute;
+  right: -16px;
+  bottom: -16px;
+  z-index: -1;
+  box-sizing: border-box;
+  width: 192px;
+  height: 192px;
+  border: 2px solid #8ed0f2;
+  border-radius: 17px;
+  background: rgb(0 126 193 / 10%);
+  content: "";
+}
+.image { box-sizing: border-box; display: block; width: 100%; height: auto; border: 1px solid #fff; border-radius: 16px; box-shadow: 0 18px 30px rgb(12 54 75 / 11%); }
+.content { min-width: 0; padding-top: 64px; }
+.eyebrow { margin: 0 0 16px; color: #0081d5; font-size: 0.875rem; font-weight: 600; line-height: 24px; letter-spacing: 0.075em; text-transform: uppercase; }
+.title { margin: 0; font-size: clamp(1.875rem, 2.6vw, 2.5rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
+.description { margin-top: 18px; color: #29343f; font-size: 1.125rem; line-height: 1.6; }
+.description p { margin: 0; }
+.description p + p { margin-top: 16px; }
+.action { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 52px; margin-top: 16px; padding: 14px 32px; border-radius: 8px; background: #087dbf; color: #fff; font-size: 0.9375rem; font-weight: 600; line-height: 24px; text-align: center; text-decoration: none; box-shadow: 0 7px 12px rgb(0 0 0 / 10%); transition: background-color 150ms ease; }
+.action:hover { background: #005b8f; }
+.action:focus-visible { outline: 3px solid #0081d5; outline-offset: 5px; }
+.imageRight .visual { grid-column: 2; grid-row: 1; }
+.imageRight .content { grid-column: 1; grid-row: 1; }
+.placeholder { aspect-ratio: 4 / 3; border: 1px solid #dce5ef; border-radius: 16px; background: #dceaf2; }
+.visual.accentLeft::after { right: auto; left: -16px; }
+.mot .container { align-items: center; }
+.mot .content { padding-top: 0; }
+.mot .description p + p { color: #596679; font-size: 1rem; line-height: 24px; }
+.mot .action { gap: 10px; }
+.bullets { display: grid; gap: 8px; margin: 24px 0 8px; padding: 0; list-style: none; font-size: 1rem; line-height: 24px; }
+.bullets li { display: flex; align-items: flex-start; gap: 8px; }
+.bullets svg { flex-shrink: 0; margin-top: 2px; color: #0081d5; }
+.callout { margin: 16px 0 8px; padding: 16px; border: 1px solid #acdafa; border-radius: 12px; background: #eaf6fd; font-size: 1rem; line-height: 1.5; }
+.imageBadge { position: absolute; right: 24px; bottom: -24px; display: flex; align-items: center; gap: 16px; max-width: calc(100% - 32px); padding: 16px; border: 1px solid #dce5ef; border-radius: 16px; background: #fff; box-shadow: 0 12px 24px rgb(0 45 75 / 12%); }
+.imageBadge svg { flex-shrink: 0; box-sizing: content-box; padding: 10px; border-radius: 12px; background: #eaf6fd; color: #0081d5; }
+.imageBadge strong, .imageBadge span { display: block; }
+.imageBadge strong { font-size: 1.125rem; }
+.imageBadge span { color: #596679; font-size: .875rem; }
+.about .container { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; }
+.about .image { aspect-ratio: 4 / 3; object-fit: cover; }
+.feature .container { gap: 32px; }
+.feature .image { aspect-ratio: 4 / 3; object-fit: cover; border-radius: 24px; }
+@media (max-width: 767px) { .about .container { grid-template-columns: minmax(0, 1fr); gap: 56px; } }
+@media (max-width: 1199px) {
+  .container { gap: 40px; }
+  .content { padding-top: 24px; }
+}
+@media (max-width: 767px) {
+  .section { padding: 56px var(--site-gutter, clamp(20px, 4vw, 48px)); }
+  .container { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .content { padding-top: 0; }
+  .imageRight .visual, .imageRight .content { grid-column: auto; grid-row: auto; }
+  .visual.withAccent::after { right: -10px; bottom: -12px; width: 144px; height: 144px; }
+  .visual.accentLeft::after { right: auto; left: -10px; }
+  .description { font-size: 1rem; }
+  .action { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .action { transition: none; } }

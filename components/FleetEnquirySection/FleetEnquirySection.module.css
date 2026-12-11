@@ -1,0 +1,53 @@
+.section { padding: 80px var(--site-gutter, clamp(20px, 4vw, 48px)); background: #eaf6fd; color: #093e5e; scroll-margin-top: 100px; }
+.container { display: grid; grid-template-columns: minmax(0, 546fr) minmax(0, 790fr); align-items: start; gap: 64px; max-width: var(--site-content-width, 1200px); margin-inline: auto; }
+.intro, .formCard { min-width: 0; }
+.eyebrow { margin: 0 0 8px; color: #0081d5; font-size: 14px; font-weight: 600; line-height: 20px; letter-spacing: .075em; text-transform: uppercase; }
+.title { margin: 0; font-size: clamp(30px, 2.6vw, 40px); font-weight: 600; line-height: 1.2; letter-spacing: -.025em; }
+.description { margin: 14px 0 24px; color: #29343f; font-size: 18px; line-height: 28px; }
+.benefits { display: grid; gap: 8px; margin: 0 0 26px; padding: 0; list-style: none; font-size: 16px; line-height: 24px; }
+.benefits li { display: flex; align-items: flex-start; gap: 8px; }
+.benefits svg { flex: 0 0 20px; margin-top: 2px; color: #0081d5; }
+.image { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid #fff; border-radius: 16px; box-shadow: 0 2px 4px rgb(12 54 75 / 12%); }
+.formCard { padding: 32px; border: 1px solid #dfe6ee; border-radius: 16px; background: #fff; box-shadow: 0 14px 25px rgb(12 54 75 / 7%); }
+.formTitle { margin: 0; font-size: 28px; font-weight: 600; line-height: 40px; letter-spacing: -.02em; }
+.formDescription { margin: 4px 0 24px; color: #596779; font-size: 14px; line-height: 20px; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.field { display: flex; min-width: 0; flex-direction: column; gap: 4px; }
+.field label, .options legend { font-size: 14px; font-weight: 600; line-height: 20px; }
+.field label > span { color: #d90000; }
+.field > input, .field textarea { box-sizing: border-box; width: 100%; min-width: 0; height: 42px; padding: 8px 12px; border: 1px solid #c7d4e7; border-radius: 8px; background: #fff; color: #29343f; font: inherit; font-size: 16px; line-height: 24px; }
+.field input::placeholder, .field textarea::placeholder { color: #727b8e; opacity: 1; }
+.options { min-width: 0; margin: 16px 0 0; padding: 0; border: 0; }
+.options legend { margin-bottom: 8px; padding: 0; }
+.vehicleOptions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.serviceOptions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.option { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 10px; border: 1px solid #dce5ef; border-radius: 8px; background: #f5f8fb; font-size: 14px; line-height: 20px; cursor: pointer; }
+.option input { appearance: none; display: grid; place-content: center; flex: 0 0 16px; width: 16px; height: 16px; margin: 0; border: 1px solid #c7d4e7; border-radius: 50%; background: #fff; cursor: pointer; }
+.option input:checked { border-color: #0081d5; background: #0081d5; }
+.option input:checked::after { width: 5px; height: 8px; margin-top: -2px; border-right: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(45deg); content: ""; }
+.option:has(input:checked) { border-color: #0081d5; background: #eaf6fd; }
+.message { margin-top: 16px; }
+.field textarea { min-height: 114px; height: 114px; resize: vertical; }
+.submit { display: block; width: 100%; min-height: 48px; margin-top: 22px; padding: 12px 20px; border: 0; border-radius: 8px; background: #087dc1; color: #fff; font: inherit; font-size: 15px; font-weight: 600; line-height: 24px; cursor: pointer; box-shadow: 0 5px 10px rgb(12 54 75 / 12%); transition: background-color 150ms ease; }
+.submit:hover { background: #005b8f; }
+.privacy, .status { margin: 16px 0 0; color: #596779; font-size: 14px; line-height: 20px; }
+.status a { color: #087dc1; overflow-wrap: anywhere; text-decoration: underline; }
+.section :is(input, textarea, button, a):focus-visible { outline: 3px solid #0081d5; outline-offset: 3px; }
+@media (max-width: 1199px) {
+  .container { gap: 32px; }
+  .formCard { padding: 24px; }
+  .vehicleOptions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .serviceOptions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .section { padding-block: 56px; }
+  .container { grid-template-columns: minmax(0, 1fr); }
+  .intro .image { max-height: 420px; }
+}
+@media (max-width: 540px) {
+  .formCard { padding: 24px 20px; }
+  .formTitle { font-size: 25px; line-height: 34px; }
+  .description { font-size: 16px; line-height: 26px; }
+  .fields, .serviceOptions { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .submit { transition: none; } }

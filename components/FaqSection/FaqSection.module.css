@@ -1,0 +1,33 @@
+.section { padding: 80px var(--site-gutter, clamp(20px, 4vw, 48px)); background: #fff; color: #093e5e; }
+.container { display: grid; grid-template-columns: 424px minmax(0, 1fr); align-items: start; gap: 64px; max-width: var(--site-content-width, 1200px); margin-inline: auto; }
+.intro { max-width: 390px; }
+.eyebrow { margin: 0 0 8px; color: #0081d5; font-size: 0.875rem; font-weight: 600; line-height: 24px; letter-spacing: 0.065em; text-transform: uppercase; }
+.title { max-width: 360px; margin: 0; font-size: 2.5rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
+.description { margin: 12px 0 0; color: #596679; font-size: 1rem; line-height: 24px; }
+.questions { display: grid; gap: 16px; min-width: 0; }
+.item { border: 1px solid #dce5ef; border-radius: 12px; box-shadow: 0 1px 2px rgb(0 40 70 / 6%); }
+.open { border-color: #0085ed; box-shadow: none; }
+.question { margin: 0; font-size: 1.125rem; font-weight: 600; line-height: 24px; }
+.trigger { display: flex; align-items: center; justify-content: space-between; gap: 20px; box-sizing: border-box; width: 100%; min-height: 56px; padding: 16px 24px; border: 0; border-radius: 11px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.trigger svg { flex-shrink: 0; color: #0085df; }
+.trigger:hover { background: #f5fbff; }
+.trigger:focus-visible { outline: 3px solid #0085ed; outline-offset: 4px; }
+.answer { margin: 0 24px 16px; padding-top: 16px; border-top: 1px solid #dce5ef; color: #596679; font-size: 1rem; line-height: 24px; }
+.answer p { margin: 0; white-space: pre-line; }
+@media (max-width: 1199px) {
+  .container { grid-template-columns: minmax(240px, 1fr) minmax(0, 2fr); gap: 40px; }
+  .title { font-size: 2.125rem; }
+}
+@media (max-width: 767px) {
+  .section { padding: 56px var(--site-gutter, clamp(20px, 4vw, 48px)); }
+  .container { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .intro { max-width: 100%; }
+  .title { max-width: 100%; font-size: 2rem; }
+  .question { font-size: 1rem; }
+  .trigger { padding: 16px; gap: 16px; }
+  .answer { margin-inline: 16px; }
+}
+
+.trigger { transition: background-color 150ms ease, color 150ms ease; }
+.trigger:hover { background: #e0f2fe; color: #005b8f; }
+@media (prefers-reduced-motion: reduce) { .trigger { transition: none; } }

@@ -1,0 +1,26 @@
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
+.tile { position: relative; isolation: isolate; grid-column: span 4; display: block; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; margin: 0; padding: 0; border: 1px solid #dce5ef; border-radius: 16px; background: linear-gradient(#f2f6f9, #124662); color: #fff; font: inherit; text-align: left; box-shadow: 0 1px 2px rgb(0 40 70 / 8%); }
+.tile:first-child { grid-column: span 7; aspect-ratio: 8 / 5; }
+.tile:nth-child(2) { grid-column: span 5; aspect-ratio: auto; }
+button.tile { cursor: zoom-in; }
+.tile img { z-index: -1; object-fit: cover; }
+.tile:has(img)::after { position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent 50%, rgb(0 40 65 / 80%)); content: ""; }
+.caption { position: absolute; inset: auto 20px 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 1.125rem; font-weight: 600; line-height: 26px; }
+.caption svg { flex-shrink: 0; }
+.tile:focus-visible, .close:focus-visible { outline: 3px solid #0081d5; outline-offset: 4px; }
+.dialog { width: min(1000px, 90vw); max-height: 90vh; margin: auto; padding: 16px; border: 0; border-radius: 16px; background: #fff; color: #093e5e; }
+.dialog::backdrop { background: rgb(0 25 40 / 80%); }
+.close { display: block; width: 44px; height: 44px; margin: 0 0 12px auto; border: 1px solid #dce5ef; border-radius: 50%; background: #fff; color: #093e5e; font-size: 28px; cursor: pointer; }
+.enlarged { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: contain; }
+.dialog p { margin: 16px 0 0; }
+@media (max-width: 1023px) { .tile, .tile:first-child, .tile:nth-child(2) { grid-column: span 6; aspect-ratio: 4 / 3; } }
+@media (max-width: 639px) { .grid { grid-template-columns: minmax(0, 1fr); } .tile, .tile:first-child, .tile:nth-child(2) { grid-column: auto; } .caption { font-size: 1rem; } }
+
+button.tile .caption { transition: color 150ms ease; }
+button.tile:has(img)::after { transition: background-color 150ms ease; }
+button.tile:hover { background: #005b8f; }
+button.tile:hover::after { background-color: rgb(0 91 143 / 35%); }
+button.tile:hover .caption { color: #8cdaff; }
+.close { transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease; }
+.close:hover { background: #087dbf; border-color: #087dbf; color: #fff; }
+@media (prefers-reduced-motion: reduce) { button.tile .caption, button.tile::after, .close { transition: none; } }

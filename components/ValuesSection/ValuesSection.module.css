@@ -1,0 +1,27 @@
+.section { padding: 80px var(--site-gutter); background: #fff; color: #093e5e; }
+.blue { background: #eaf6fd; }
+.container { max-width: var(--site-content-width); margin-inline: auto; }
+.header { max-width: 720px; margin-bottom: 48px; }
+.eyebrow { margin: 0 0 8px; color: #0081d5; font-size: .875rem; font-weight: 600; line-height: 24px; text-transform: uppercase; }
+.title { margin: 0; font-size: clamp(2rem, 2.6vw, 2.5rem); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+.description { margin: 12px 0 0; color: #596679; font-size: 1.125rem; line-height: 1.6; }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card { min-width: 0; padding: 24px; border: 1px solid #dce5ef; border-radius: 16px; background: #f5f8fb; }
+.blue .card { padding: 32px; background: #fff; box-shadow: 0 8px 20px rgb(0 45 75 / 5%); }
+.marker { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: #eaf6fd; color: #0081d5; }
+.number { color: #0081d5; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.card h3 { margin: 0 0 16px; font-size: 1rem; font-weight: 600; line-height: 1.5; }
+.three h3 { font-size: 1.125rem; }
+.card p { margin: 0; color: #596679; font-size: 1rem; line-height: 1.5; }
+.note { max-width: 650px; margin: 28px auto 0; text-align: center; font-size: 1rem; line-height: 1.5; }
+.warnings .title { max-width: 520px; }
+.warnings .grid { gap: 32px 24px; }
+.warnings .card { padding: 24px; box-shadow: 0 2px 3px rgb(0 40 70 / 4%); }
+.notice { display: flex; align-items: center; gap: 16px; margin-top: 24px; padding: 24px; border: 1px solid #087dbf; border-radius: 16px; background: #093e5e; color: #fff; }
+.noticeIcon { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: #ffbe35; color: #093e5e; font-size: 26px; font-weight: 700; }
+.notice p { margin: 0; font-size: 1rem; line-height: 24px; }
+@media (max-width: 1023px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .three { grid-template-columns: repeat(3, minmax(0, 1fr)); } .blue .card { padding: 24px; } }
+@media (max-width: 767px) { .section { padding-block: 56px; } .three { grid-template-columns: minmax(0, 1fr); } .header { margin-bottom: 32px; } }
+@media (max-width: 479px) { .grid { grid-template-columns: minmax(0, 1fr); } }

@@ -1,0 +1,3 @@
+.hero { min-height: 530px; }
+.hero > div:last-child { padding-block: 72px 104px; padding-left: clamp(0px, 5.6vw, 107px); }
+@media (max-width: 767px) { .hero { min-height: auto; } .hero > div:last-child { padding: 56px 0; } }

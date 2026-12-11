@@ -1,0 +1,58 @@
+.section { padding: 80px var(--site-gutter, clamp(20px, 4vw, 48px)); background: #fff; color: #093e5e; }
+.container { max-width: var(--site-content-width, 1200px); margin-inline: auto; }
+.intro { max-width: 680px; margin-bottom: 48px; }
+.eyebrow { margin: 0 0 8px; color: #0081d5; font-size: 0.875rem; font-weight: 600; line-height: 24px; letter-spacing: 0.065em; text-transform: uppercase; }
+.title { margin: 0; font-size: clamp(2rem, 2.6vw, 2.5rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
+.description { margin: 12px 0 0; color: #596679; font-size: 1.125rem; line-height: 28px; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 32px; }
+.card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid #dce5ef; border-radius: 16px; background: #fff; box-shadow: 0 8px 20px rgb(0 45 75 / 5%); }
+.image { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.content { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 24px; }
+.cardTitle { margin: 0; color: #0081ce; font-size: 1.375rem; font-weight: 600; line-height: 28px; }
+.cardDescription { flex: 1; margin: 8px 0 32px; font-size: 1rem; line-height: 24px; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; min-height: 52px; padding: 14px 32px; border-radius: 8px; background: #087dbf; color: #fff; font-size: 0.9375rem; font-weight: 600; line-height: 24px; text-align: center; text-decoration: none; box-shadow: 0 7px 12px rgb(0 0 0 / 10%); transition: background-color 150ms ease; }
+.button:hover { background: #005b8f; }
+.button:focus-visible { outline: 3px solid #0081d5; outline-offset: 5px; }
+.allServices { margin-top: 36px; }
+.centeredAction { display: flex; width: fit-content; max-width: 100%; margin-inline: auto; }
+.placeholder { background: #d5e5ee; }
+.solutions { background: #f5f8fb; }
+.solutions .intro { max-width: 680px; }
+.solutions .grid { column-gap: 24px; }
+.solutions .content > .button { width: 100%; }
+.related { background: #eaf6fd; }
+.related .intro { max-width: none; }
+.related .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.related .cardTitle { font-size: 1.125rem; line-height: 26px; }
+.related .content > .button { width: 100%; }
+.catalog { background: #eaf6fd; }
+.catalog .grid { row-gap: 32px; }
+.catalog .description { color: #29343f; }
+.catalog .content > .button { width: 100%; min-height: 40px; padding: 8px 24px; box-shadow: none; }
+.vehicles { background: #eaf6fd; }
+.vehicles .cardTitle { color: #093e5e; }
+.vehicles .cardDescription { margin-bottom: 0; color: #596679; }
+.vehicles .placeholder { background: #f5f8fb; }
+.white { background: #fff; }
+.blue { background: #eaf6fd; }
+.muted { background: #f5f8fb; }
+.muted .placeholder { background: #f5f8fb; }
+.inspection { background: #eaf6fd; scroll-margin-top: 100px; }
+.inspection .intro { max-width: 800px; }
+.inspection .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.inspection .cardTitle { display: flex; align-items: center; gap: 8px; color: #093e5e; font-size: .9375rem; line-height: 24px; }
+.inspection .cardTitle svg { flex-shrink: 0; color: #0081d5; }
+.inspection .cardDescription { margin-bottom: 0; color: #596679; }
+.inspection .allServices { margin-top: 32px; }
+.note { display: flex; align-items: flex-start; gap: 8px; margin: 32px 0 0; color: #596679; font-size: .875rem; line-height: 24px; }
+.note svg { flex-shrink: 0; margin-top: 3px; color: #0081d5; }
+@media (max-width: 1023px) {
+  .grid, .inspection .grid, .related .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+}
+@media (max-width: 639px) {
+  .section { padding-block: 56px; }
+  .intro { margin-bottom: 32px; }
+  .description { font-size: 1rem; line-height: 26px; }
+  .grid, .inspection .grid, .related .grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .button { transition: none; } }
