@@ -1,4 +1,6 @@
 import { ContactIcon } from "@/components/ContactSection/ContactIcon";
+import { AddressLink } from "@/components/AddressLink/AddressLink";
+import { PhoneText } from "@/components/PhoneText/PhoneText";
 import type { GarageLocationProps } from "./GarageLocation.types";
 import styles from "./GarageLocation.module.css";
 
@@ -10,7 +12,7 @@ export function GarageLocation({ eyebrow, title, description, businessName, addr
     <div className={styles.mapCard}>
       <iframe className={styles.map} title={mapTitle} src={`https://maps.google.com/maps?q=${destination}&z=15&output=embed`} width="790" height="360" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
       <div className={styles.mapCaption}>
-        <p>{address}</p>
+        <p><AddressLink>{address}</AddressLink></p>
         <a href={mapsUrl} target="_blank" rel="noopener noreferrer">{mapsLabel}</a>
       </div>
     </div>
@@ -24,10 +26,10 @@ export function GarageLocation({ eyebrow, title, description, businessName, addr
             <p className={styles.eyebrow}>{eyebrow}</p>
             <h2 className={styles.title}>{title}</h2>
             <dl className={styles.contactCards}>
-              <div><dt><span className={styles.icon}><ContactIcon name="location" /></span>Address</dt><dd>{address}</dd></div>
+              <div><dt><span className={styles.icon}><ContactIcon name="location" /></span>Address</dt><dd><AddressLink>{address}</AddressLink></dd></div>
               <div><dt><span className={styles.icon}><ContactIcon name="phone" /></span>Telephone</dt><dd><a href={contact.phone.href}>{contact.phone.label}</a></dd></div>
               <div><dt><span className={styles.icon}><ContactIcon name="email" /></span>Email</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
-              <div><dt><span className={styles.icon}><ContactIcon name="clock" /></span>Opening Hours</dt><dd className={styles.hours}>{contact.openingHoursText}</dd></div>
+              <div><dt><span className={styles.icon}><ContactIcon name="clock" /></span>Opening Hours</dt><dd className={styles.hours}><PhoneText text={contact.openingHoursText} /></dd></div>
             </dl>
             <div className={styles.contactActions}>
               <a className={styles.directions} href={directionsUrl} target="_blank" rel="noopener noreferrer">
@@ -57,7 +59,7 @@ export function GarageLocation({ eyebrow, title, description, businessName, addr
               <h3>{businessName}</h3>
             </div>
             <dl className={styles.details}>
-              <div><dt>Address</dt><dd className={styles.address}>{address}</dd></div>
+              <div><dt>Address</dt><dd className={styles.address}><AddressLink>{address}</AddressLink></dd></div>
               {locationDetails.map((detail) => <div key={detail.label}><dt>{detail.label}</dt><dd>{detail.value}</dd></div>)}
             </dl>
             <a className={styles.directions} href={directionsUrl} target="_blank" rel="noopener noreferrer">

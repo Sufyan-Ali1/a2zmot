@@ -1,3 +1,4 @@
+import { businessAddressLines } from "@/data/business";
 import type { Metadata } from "next";
 import type { HeroProps } from "@/components/Hero/Hero.types";
 import type { ReviewsGridProps } from "@/components/ReviewsGrid/ReviewsGrid.types";
@@ -292,10 +293,7 @@ export const reviewsPageData = {
     ],
     "contact": {
       "title": "Contact Information",
-      "address": [
-        "UNIT 2 Twyford road, Bishops Stortford,",
-        "CM23 3LJ"
-      ],
+      "address": businessAddressLines,
       "phones": [
         {
           "label": "0127-975-777-7",

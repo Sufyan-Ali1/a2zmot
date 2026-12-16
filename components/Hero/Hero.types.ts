@@ -2,7 +2,7 @@ export type HeroIconName = "calendar" | "phone" | "badge" | "check" | "message" 
 
 export type HeroAction = {
   label: string;
-  href?: string;
+  href: string;
   icon?: HeroIconName;
   variant: "primary" | "secondary";
 };

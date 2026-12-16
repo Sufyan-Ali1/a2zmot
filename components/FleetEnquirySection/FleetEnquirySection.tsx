@@ -1,11 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { useId, useState, type FormEvent } from "react";
+import { useId, type FormEvent } from "react";
+import { useEnquirySubmission } from "@/components/EnquiryForm/useEnquirySubmission";
+import { MathCaptcha } from "@/components/EnquiryForm/MathCaptcha";
+import { Honeypot } from "@/components/EnquiryForm/Honeypot";
+import { vehicleTypes, fleetServices as services } from "@/lib/enquiries/validation";
+import { MotDatePicker, todayInLondon } from "@/components/MotDatePicker/MotDatePicker";
+import { FLEET_MESSAGE_MAX_LENGTH } from "@/lib/enquiries/payload";
 import styles from "./FleetEnquirySection.module.css";
 
-const vehicleTypes = ["Cars", "Vans", "Commercial Vehicles", "Mixed Fleet"];
-const services = ["MOT Testing", "Servicing", "Repairs", "Diagnostics", "Tyres & Wheel Balancing", "Other"];
 const benefits = [
   "Discuss your fleet’s vehicle types.",
   "Explain your MOT and maintenance requirements.",
@@ -14,24 +18,14 @@ const benefits = [
 
 export function FleetEnquirySection({ email }: { email: string }) {
   const id = useId();
-  const [emailOpened, setEmailOpened] = useState(false);
+  const enquiry = useEnquirySubmission("fleet");
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const value = (name: string) => String(data.get(name) ?? "").trim();
-    const selected = (name: string) => data.getAll(name).map(String).join(", ") || "Not specified";
-    const body = [
-      `Full name: ${value("fullName")}`,
-      `Business name: ${value("businessName")}`,
-      `Contact number: ${value("phone")}`,
-      `Email address: ${value("email")}`,
-      `Vehicle types: ${selected("vehicleTypes")}`,
-      `Services required: ${selected("services")}`,
-      "", "Message / Fleet Requirements:", value("message"),
-    ].join("\n");
-    window.location.href = `mailto:${email}?subject=${encodeURIComponent(`Fleet services enquiry — ${value("businessName")}`)}&body=${encodeURIComponent(body)}`;
-    setEmailOpened(true);
+    const dateInput = event.currentTarget.elements.namedItem("appointmentDate") as HTMLInputElement;
+    dateInput.min = todayInLondon();
+    if (!event.currentTarget.reportValidity()) return;
+    void enquiry.submit(event.currentTarget);
   }
 
   return (
@@ -52,7 +46,8 @@ export function FleetEnquirySection({ email }: { email: string }) {
         <div className={styles.formCard}>
           <h3 className={styles.formTitle}>Fleet Services Enquiry</h3>
           <p className={styles.formDescription}>Complete the form below to share your fleet details with our Bishop’s Stortford garage team.</p>
-          <form onSubmit={handleSubmit} aria-label="Fleet Services Enquiry">
+          <form onSubmit={handleSubmit} aria-label="Fleet Services Enquiry" aria-busy={enquiry.pending}>
+            <Honeypot />
             <div className={styles.fields}>
               <div className={styles.field}>
                 <label htmlFor={`${id}-name`}>Full Name <span>*</span></label>
@@ -71,6 +66,7 @@ export function FleetEnquirySection({ email }: { email: string }) {
                 <input id={`${id}-email`} name="email" type="email" autoComplete="email" placeholder="name@company.co.uk" required maxLength={254} />
               </div>
             </div>
+            <div className={styles.field} style={{ marginTop: 20 }}><MotDatePicker required={true} /></div>
             <fieldset className={styles.options}>
               <legend>Vehicle Types</legend>
               <div className={styles.vehicleOptions}>
@@ -84,12 +80,13 @@ export function FleetEnquirySection({ email }: { email: string }) {
               </div>
             </fieldset>
             <div className={`${styles.field} ${styles.message}`}>
-              <label htmlFor={`${id}-message`}>Message / Fleet Requirements</label>
-              <textarea id={`${id}-message`} name="message" placeholder="Tell us about your vehicles and the support you are looking for..." maxLength={5000} />
+              <label htmlFor={`${id}-message`}>Message / Fleet Requirements (optional)</label>
+              <textarea id={`${id}-message`} name="message" placeholder="Tell us about your vehicles and the support you are looking for..." maxLength={FLEET_MESSAGE_MAX_LENGTH} />
             </div>
-            <button type="submit" className={styles.submit}>Send Enquiry</button>
-            <p className={styles.privacy}>The details you submit will be used solely to respond to your fleet enquiry.</p>
-            {emailOpened && <p className={styles.status} role="status">Your email app will open with your fleet enquiry. Send the email to complete your enquiry. If it doesn’t open, email <a href={`mailto:${email}`}>{email}</a>.</p>}
+            <MathCaptcha key={enquiry.captchaKey} />
+            <button type="submit" className={styles.submit} disabled={enquiry.pending}>{enquiry.pending ? "Sending…" : "Send Enquiry"}</button>
+            <p className={styles.privacy}>The details you submit will be used solely to respond to your fleet enquiry. You can also email <a href={`mailto:${email}`}>{email}</a>.</p>
+            <p className={styles.status} role="status">{enquiry.status}</p>
           </form>
         </div>
       </div>

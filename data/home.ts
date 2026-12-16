@@ -1,3 +1,4 @@
+import { businessAddressLines } from "@/data/business";
 import type { FooterProps } from "@/components/Footer/Footer.types";
 import type { NavbarProps } from "@/components/Navbar/Navbar.types";
 import type { HeroProps } from "@/components/Hero/Hero.types";
@@ -96,10 +97,7 @@ export const homeData = {
     ],
     "contact": {
       "title": "Contact Information",
-      "address": [
-        "UNIT 2 Twyford road, Bishops Stortford,",
-        "CM23 3LJ"
-      ],
+      "address": businessAddressLines,
       "phones": [
         {
           "label": "0127-975-777-7",
@@ -207,11 +205,13 @@ export const homeData = {
     "actions": [
       {
         "label": "Book an MOT Appointment",
+        "href": "/contact-us#contact-form",
         "icon": "calendar",
         "variant": "primary"
       },
       {
         "label": "Call Now",
+        "href": "tel:01279757777",
         "icon": "phone",
         "variant": "secondary"
       }

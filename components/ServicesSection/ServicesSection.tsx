@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { PhoneText } from "@/components/PhoneText/PhoneText";
 import Link from "next/link";
 import type { ServicesSectionProps } from "./ServicesSection.types";
 import styles from "./ServicesSection.module.css";
@@ -43,7 +44,7 @@ export function ServicesSection({ eyebrow, title, description, items, detailLabe
             </svg>
           </Link>
         )}
-        {note && <p className={styles.note}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v6m0-10v2" /></svg>{note}</p>}
+        {note && <p className={styles.note}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v6m0-10v2" /></svg><span><PhoneText text={note} /></span></p>}
       </div>
     </section>
   );

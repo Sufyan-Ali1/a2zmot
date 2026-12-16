@@ -1,0 +1,44 @@
+.frame, .frame * { box-sizing: border-box; }
+.frame { display: grid; grid-template-columns: 232px minmax(0, 1fr); height: 100svh; overflow: hidden; background: #f5f8fc; color: #093e5e; }
+.sidebar { display: flex; flex-direction: column; height: 100svh; min-width: 0; border-right: 1px solid #e2eaf2; background: #fff; }
+.brandRow { display: flex; align-items: center; justify-content: space-between; min-height: 76px; padding: 16px 22px; }
+.brand { display: flex; align-items: center; gap: 11px; color: #093e5e; text-decoration: none; }
+.brand img { flex: 0 0 36px; height: auto; }
+.brandText { font-size: 17px; font-weight: 700; letter-spacing: -.035em; white-space: nowrap; }
+.brandText small { display: block; margin-top: 2px; color: #8191a1; font-size: 8px; font-weight: 500; letter-spacing: .13em; }
+.navigation { flex: 1; overflow-y: auto; padding: 24px 14px; }
+.navHeading { margin: 0 12px 12px; color: #93a1af; font-size: 9px; font-weight: 600; letter-spacing: .14em; }
+.navLink { display: flex; align-items: center; gap: 12px; min-height: 43px; margin-bottom: 6px; padding: 11px 13px; border-radius: 8px; color: #6a7e90; font-size: 13px; font-weight: 500; text-decoration: none; }
+.navLink svg { flex: 0 0 19px; }
+.navLink:hover { background: #f5f8fc; color: #093e5e; }
+.navLink.active { background: #eaf5fc; color: #087dc1; }
+.sidebarNote { margin: 12px 16px 20px; padding: 14px; border: 1px solid #e2edf5; border-radius: 10px; background: #f7fbfe; }
+.sidebarNote p { margin: 0 0 6px; color: #315a72; font-size: 11px; font-weight: 500; }
+.sidebarNote > span { color: #8191a1; font-size: 10px; line-height: 1.8; }
+.account { display: flex; align-items: center; gap: 10px; min-height: 76px; padding: 16px; border-top: 1px solid #e8eef4; }
+.avatar { display: grid; place-items: center; flex: 0 0 32px; height: 32px; border-radius: 50%; background: #e9f4fc; color: #087dc1; font-size: 12px; font-weight: 600; }
+.accountText { flex: 1; min-width: 0; }
+.accountText strong { display: block; overflow: hidden; color: #315a72; font-size: 12px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.accountText > span { display: block; margin-top: 4px; color: #93a1af; font-size: 10px; }
+.iconButton { display: inline-grid; place-items: center; flex: 0 0 34px; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 7px; background: transparent; color: #718498; cursor: pointer; }
+.iconButton:hover { background: #edf5fb; color: #087dc1; }
+.workspace { display: flex; flex-direction: column; height: 100svh; min-width: 0; overflow: hidden; }
+.topbar { display: flex; flex: 0 0 72px; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 30px; border-bottom: 1px solid #e2eaf2; background: #fff; }
+.breadcrumb { display: flex; align-items: center; gap: 13px; min-width: 0; font-size: 12px; }
+.breadcrumbParent { display: inline-flex; gap: 13px; color: #8d9cad; }
+.breadcrumb strong { font-weight: 500; }
+.websiteLink { display: inline-flex; align-items: center; gap: 8px; padding: 8px 11px; border: 1px solid #e2eaf2; border-radius: 7px; color: #647d90; font-size: 11px; text-decoration: none; white-space: nowrap; }
+.websiteLink:hover { border-color: #a8cce5; color: #087dc1; }
+.refreshButton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 12px; border: 1px solid #dce7ef; border-radius: 7px; background: #fff; color: #647d90; font: inherit; font-size: 11px; cursor: pointer; }
+.refreshButton:hover { border-color: #a8cce5; color: #087dc1; }
+.refreshButton:disabled { opacity: .6; cursor: wait; }
+.scrollArea { flex: 1; min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.content { width: 100%; max-width: 1440px; min-width: 0; margin: 0 auto; padding: 28px 30px 44px; }
+.fixedScrollArea { display: flex; overflow: hidden; }
+.fixedContent { display: flex; flex-direction: column; height: 100%; min-height: 0; padding-bottom: 28px; overflow: hidden; }
+.mobileToggle, .mobileClose, .overlay { display: none; }
+.loading { display: grid; place-items: center; min-height: 100svh; background: #f5f8fc; color: #647d90; font-size: 14px; }
+.frame :is(a, button, input, [tabindex]):focus-visible { outline: 3px solid #0081d5; outline-offset: 3px; }
+@media (min-width: 900px) { .collapsed { grid-template-columns: 76px minmax(0, 1fr); } .collapsed .brandRow { justify-content: center; padding-inline: 0; } .collapsed .brandText, .collapsed .navHeading, .collapsed .navLabel, .collapsed .sidebarNote, .collapsed .accountText { display: none; } .collapsed .navigation { padding-inline: 12px; } .collapsed .navLink { justify-content: center; padding-inline: 0; } .collapsed .account { flex-direction: column; padding-inline: 10px; } }
+@media (max-width: 899px) { .frame { grid-template-columns: minmax(0, 1fr); } .sidebar { position: fixed; z-index: 60; inset: 0 auto 0 0; width: 250px; transform: translateX(-100%); visibility: hidden; } .sidebar.mobileOpen { transform: translateX(0); visibility: visible; } .mobileToggle, .mobileClose { display: inline-grid; } .desktopToggle { display: none; } .overlay { position: fixed; z-index: 50; inset: 0; display: block; width: 100%; height: 100%; border: 0; background: rgb(9 40 63 / 35%); } .content { padding: 24px 20px 36px; } .topbar { padding-inline: 16px; } }
+@media (max-width: 480px) { .breadcrumbParent { display: none; } .content { padding-inline: 16px; } .websiteLink { padding: 8px; font-size: 10px; } .topbar { flex-basis: 64px; } }

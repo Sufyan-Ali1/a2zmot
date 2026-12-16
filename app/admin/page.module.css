@@ -1,0 +1,72 @@
+.page { min-width: 0; color: #093e5e; }
+.container { width: 100%; min-width: 0; }
+.welcome { min-width: 0; padding: 0; }
+.eyebrow { margin: 0; color: #087dc1; font-size: 11px; font-weight: 700; letter-spacing: .12em; }
+.welcome h1 { margin: 10px 0; font-size: clamp(25px, 3vw, 30px); font-weight: 600; letter-spacing: -.035em; }
+.welcome > p:last-of-type { margin: 0; color: #647586; font-size: 14px; line-height: 1.7; }
+.tableCard { margin-top: 30px; overflow: hidden; border: 1px solid #dce7ef; border-radius: 14px; background: #fff; box-shadow: 0 4px 20px rgb(9 62 94 / 3%); }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 24px; }
+.toolbar h2 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 18px; font-weight: 600; }
+.count { padding: 3px 9px; border-radius: 6px; background: #eaf5fc; color: #087dc1; font-size: 12px; }
+.toolbar p { margin: 7px 0 0; color: #758594; font-size: 12px; line-height: 1.6; }
+.tools { display: flex; align-items: center; gap: 18px; color: #758594; font-size: 12px; }
+.searchForm { margin-top: 24px; }
+.searchForm label { display: block; margin-bottom: 9px; color: #315a72; font-size: 13px; font-weight: 600; }
+.searchControls { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.searchControls input { width: min(100%, 460px); min-width: 0; min-height: 44px; padding: 11px 14px; border: 1px solid #dce7ef; border-radius: 8px; background: #fff; color: #093e5e; font: inherit; font-size: 13px; }
+.searchControls input::placeholder { color: #758594; }
+.searchControls input:focus-visible { outline: 3px solid #0081d5; outline-offset: 3px; }
+.refresh { display: inline-flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid #dce7ef; border-radius: 7px; color: #315a72; text-decoration: none; }
+.refresh:hover { background: #f3f8fc; }
+.tableScroll { overflow-x: auto; }
+.enquiries { flex: 1; min-height: 0; overflow: hidden; }
+.enquiries .welcome { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.enquiries .welcome > :not(.tableCard) { flex-shrink: 0; }
+.enquiries .tableCard { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; flex: 1; min-height: 0; margin-top: 20px; }
+.enquiries .tableScroll { min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.enquiries .table { min-width: 760px; border-collapse: separate; border-spacing: 0; }
+.enquiries .table thead th { position: sticky; top: 0; z-index: 1; background: #f6f9fc; box-shadow: 0 1px 0 #e8eef3; }
+.enquiries .error { flex: 1; min-height: 0; overflow: auto; }
+.table { width: 100%; min-width: 980px; border-collapse: collapse; text-align: left; font-size: 13px; }
+.table thead { background: #f6f9fc; }
+.table th, .table td { padding: 16px; border-top: 1px solid #e8eef3; vertical-align: top; }
+.table thead th { padding-block: 13px; color: #6a7e8d; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.table tbody th { max-width: 240px; font-weight: 400; }
+.table tbody tr:hover { background: #fbfdff; }
+.customer { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.secondary { display: block; margin-top: 6px; color: #758594; font-size: 12px; line-height: 1.5; font-weight: 400; overflow-wrap: anywhere; }
+.phone { min-width: 125px; max-width: 180px; overflow-wrap: anywhere; }
+.registration { font-family: var(--font-geist-mono), monospace; font-size: 12px; font-weight: 600; }
+.date { white-space: nowrap; }
+.viewLink { display: inline-flex; align-items: center; gap: 10px; min-height: 34px; padding: 7px 10px; border: 1px solid #d6e8f4; border-radius: 7px; background: #f5faff; color: #087dc1; font-size: 12px; text-decoration: none; white-space: nowrap; }
+.viewLink:hover { border-color: #087dc1; background: #eaf5fc; }
+.tableFooter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 24px; border-top: 1px solid #e8eef3; }
+.tableFooter p { margin: 0; color: #758594; font-size: 12px; }
+.tableFooter strong { color: #315a72; font-weight: 500; }
+.pagination, .pageGroup { display: flex; align-items: center; gap: 5px; }
+.pageLink, .disabledPage, .currentPage { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; min-height: 34px; padding: 6px 10px; border: 1px solid #dce7ef; border-radius: 6px; font-size: 12px; line-height: 1.4; text-decoration: none; }
+.pageLink { color: #315a72; }
+.pageLink:hover { border-color: #087dc1; background: #eff8fd; color: #087dc1; }
+.currentPage { border-color: #087dc1; background: #087dc1; color: #fff; }
+.disabledPage { border-color: #edf1f5; color: #acb8c2; }
+.ellipsis { padding-inline: 4px; color: #758594; }
+.table .empty { padding: 60px 24px; text-align: center; }
+.empty h3 { margin: 0 0 10px; font-size: 18px; font-weight: 600; }
+.empty p { margin: 0; color: #758594; font-size: 13px; }
+.error { margin-top: 30px; padding: 32px; border: 1px solid #e5d6c1; border-radius: 14px; background: #fff; }
+.error h1, .error h2 { margin: 0 0 10px; font-size: 20px; }
+.error p { color: #647586; font-size: 14px; line-height: 1.7; }
+.error a { color: #087dc1; font-size: 14px; text-underline-offset: 4px; }
+.loading { margin: 60px auto; color: #647586; font-size: 14px; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.page :is(a, button, summary, [tabindex]):focus-visible { outline: 3px solid #0081d5; outline-offset: 3px; }
+@media (max-width: 640px) { .welcome { padding-top: 0; } .toolbar, .tableFooter { padding: 20px 16px; } .account { gap: 10px; } .account > span { display: none; } .pagination { flex-wrap: wrap; } .tools { width: 100%; justify-content: space-between; } }
+
+.searchStatus { color: #758594; font-size: 12px; }
+@media (max-height: 700px) {
+  .enquiries .welcome h1 { margin: 6px 0; }
+  .enquiries .searchForm { margin-top: 12px; }
+  .enquiries .tableCard { margin-top: 12px; }
+  .enquiries .toolbar, .enquiries .tableFooter { padding: 12px 16px; gap: 10px; }
+  .enquiries .toolbar p { margin-top: 4px; }
+}

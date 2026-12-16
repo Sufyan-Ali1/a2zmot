@@ -1,0 +1,22 @@
+.section { position: relative; display: grid; place-items: center; min-height: calc(100svh - 100px); padding: 72px var(--site-gutter); background: radial-gradient(ellipse at 50% 30%, #fff 0%, #eaf6fd 75%); color: #093e5e; }
+.card { box-sizing: border-box; width: 100%; max-width: 490px; padding: 44px 36px 32px; border: 1px solid #dce9f3; border-radius: 20px; background: #fff; box-shadow: 0 16px 50px rgb(9 62 94 / 7%); text-align: center; }
+.checkCircle { display: grid; place-items: center; width: 72px; height: 72px; margin: 0 auto 30px; border: 1px solid #c7e6fa; border-radius: 50%; background: #edf8ff; color: #087dc1; box-shadow: 0 0 0 9px #f6fbff; }
+.eyebrow { margin: 0 0 12px; color: #087dc1; font-size: 10px; font-weight: 700; line-height: 1.6; letter-spacing: .13em; }
+.card h1 { margin: 0 0 18px; font-size: clamp(29px, 4vw, 36px); font-weight: 650; line-height: 1.2; letter-spacing: -.04em; }
+.card h1 span { color: #087dc1; }
+.description { margin: 0; color: #647586; font-size: 14px; line-height: 1.85; }
+.description strong { color: #315a72; font-weight: 600; }
+.dateNote { margin: 16px 0 0; padding: 12px 14px; border: 1px solid #e0edf6; border-radius: 8px; background: #f5faff; color: #647586; font-size: 12px; line-height: 1.7; }
+.contactLinks { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 26px 0; }
+.contactLinks a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 10px 16px; border: 1px solid #dce7ef; border-radius: 24px; color: #315a72; font-size: 13px; font-weight: 500; text-decoration: none; }
+.contactLinks svg { flex: 0 0 17px; color: #087dc1; }
+.contactLinks a:hover { border-color: #087dc1; background: #f4faff; color: #087dc1; }
+.returnInfo { padding-top: 22px; border-top: 1px solid #e9f0f5; }
+.countdown { margin: 0; color: #647586; font-size: 12px; line-height: 1.7; }
+.countdown strong { color: #087dc1; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pause { min-height: 36px; margin: 4px 0 18px; padding: 8px 12px; border: 0; border-radius: 6px; background: transparent; color: #087dc1; font: inherit; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.pause:hover { background: #f4faff; }
+.homeLink { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 20px; border-radius: 8px; background: #087dc1; color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; }
+.homeLink:hover { background: #05669f; }
+.section :is(a, button):focus-visible { outline: 3px solid #0081d5; outline-offset: 3px; }
+@media (max-width: 540px) { .section { min-height: calc(100svh - 85px); padding-block: 48px; } .card { padding: 36px 22px 24px; } }

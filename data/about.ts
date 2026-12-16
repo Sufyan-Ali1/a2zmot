@@ -1,3 +1,4 @@
+import { businessAddressLines } from "@/data/business";
 import type { HeroProps } from "@/components/Hero/Hero.types";
 import type { ImageTextSectionProps } from "@/components/ImageTextSection/ImageTextSection.types";
 import type { ValuesSectionProps } from "@/components/ValuesSection/ValuesSection";
@@ -280,7 +281,7 @@ export const aboutData = {
       {
         "id": "location",
         "question": "Where is A2Z MOT Testing based?",
-        "answer": "Our garage is at Unit 2, Twyford Road, Bishop’s Stortford, CM23 3LJ. Visit our contact page for location details and directions, or call our team for help finding us."
+        "answer": "Our garage is at A2Z MOT Testing LTD, Twyford Industrial Estate, Unit 2 Twyford Rd, Bishop's Stortford CM23 3LJ, United Kingdom. Visit our contact page for location details and directions, or call our team for help finding us."
       },
       {
         "id": "services",
@@ -512,10 +513,7 @@ export const aboutData = {
     ],
     "contact": {
       "title": "Contact Information",
-      "address": [
-        "UNIT 2 Twyford road, Bishops Stortford,",
-        "CM23 3LJ"
-      ],
+      "address": businessAddressLines,
       "phones": [
         {
           "label": "0127-975-777-7",

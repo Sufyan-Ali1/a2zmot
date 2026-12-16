@@ -1,3 +1,4 @@
+import { businessAddressLines } from "@/data/business";
 import type { HeroProps } from "@/components/Hero/Hero.types";
 import type { ImageTextSectionProps } from "@/components/ImageTextSection/ImageTextSection.types";
 import type { FaqSectionProps } from "@/components/FaqSection/FaqSection.types";
@@ -411,10 +412,7 @@ export const fleetSupportData = {
     ],
     "contact": {
       "title": "Contact Information",
-      "address": [
-        "UNIT 2 Twyford road, Bishops Stortford,",
-        "CM23 3LJ"
-      ],
+      "address": businessAddressLines,
       "phones": [
         {
           "label": "0127-975-777-7",
