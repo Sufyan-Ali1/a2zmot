@@ -54,7 +54,7 @@ export function ContactSection({ eyebrow, title, description, services, contact,
               </div>
               <div className={styles.field}>
                 <label htmlFor={`${id}-phone`}>Phone Number *</label>
-                <input id={`${id}-phone`} name="phone" type="tel" autoComplete="tel" placeholder="Your telephone number" required maxLength={40} pattern=".*\S.*" />
+                <input id={`${id}-phone`} name="phone" type="tel" autoComplete="tel" placeholder="e.g. 07700 900123" required maxLength={40} pattern=".*\S.*" />
               </div>
               <div className={styles.field}>
                 <label htmlFor={`${id}-email`}>Email Address *</label>

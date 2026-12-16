@@ -4,8 +4,8 @@ import { getEnquiryPool } from "./db";
 import { RequestError } from "./http";
 
 export async function createMathCaptcha() {
-  const left = randomInt(1, 21);
-  const right = randomInt(1, 21);
+  const left = randomInt(1, 10);
+  const right = randomInt(1, 10);
   const id = randomUUID();
   await getEnquiryPool().query("DELETE FROM enquiry_captchas WHERE expires_at < NOW()");
   const result = await getEnquiryPool().query<{ expires_at: Date }>(

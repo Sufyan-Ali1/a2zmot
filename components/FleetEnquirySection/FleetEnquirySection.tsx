@@ -59,7 +59,7 @@ export function FleetEnquirySection({ email }: { email: string }) {
               </div>
               <div className={styles.field}>
                 <label htmlFor={`${id}-phone`}>Contact Number <span>*</span></label>
-                <input id={`${id}-phone`} name="phone" type="tel" autoComplete="tel" placeholder="Business or mobile number" required maxLength={40} pattern=".*\S.*" />
+                <input id={`${id}-phone`} name="phone" type="tel" autoComplete="tel" placeholder="e.g. 07700 900123" required maxLength={40} pattern=".*\S.*" />
               </div>
               <div className={styles.field}>
                 <label htmlFor={`${id}-email`}>Email Address <span>*</span></label>
