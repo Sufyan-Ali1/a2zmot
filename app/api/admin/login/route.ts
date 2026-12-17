@@ -24,6 +24,13 @@ export async function POST(request: NextRequest) {
   try {
     getAdminConfig();
   } catch {
+    // Report configuration metadata only, never the secret or login input.
+    const secret = process.env.ADMIN_SESSION_SECRET;
+    console.error("[admin-login] Session configuration unavailable.", {
+      sessionSecretPresent: Boolean(secret),
+      sessionSecretLength: secret?.length ?? 0,
+      deploymentEnvironment: process.env.VERCEL_ENV || process.env.NODE_ENV || "unknown",
+    });
     return authJson({ error: "Admin sign-in has not been configured. Contact your administrator." }, 503);
   }
   const attempt = beginLoginAttempt();
