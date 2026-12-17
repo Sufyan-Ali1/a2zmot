@@ -1,0 +1,43 @@
+.page, .page * { box-sizing: border-box; }
+.page { display: flex; flex-direction: column; height: 100dvh; min-height: 0; overflow: hidden; background: #f5f8fc; color: #093e5e; }
+.header { display: flex; flex: 0 0 76px; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 32px; border-bottom: 1px solid #e2eaf2; background: #fff; }
+.brand { display: inline-flex; align-items: center; gap: 11px; color: #093e5e; font-size: 17px; font-weight: 700; text-decoration: none; }
+.brand img { width: 36px; height: auto; }
+.brand small { display: block; margin-top: 3px; color: #8191a1; font-size: 8px; font-weight: 500; letter-spacing: .12em; }
+.headerActions { display: flex; align-items: center; gap: 14px; }
+.headerActions a, .headerActions button { padding: 9px 12px; border: 1px solid #dce7ef; border-radius: 7px; background: #fff; color: #315a72; font: inherit; font-size: 12px; text-decoration: none; cursor: pointer; }
+.headerActions :is(a, button):hover { background: #eff8fd; color: #087dc1; }
+.content { display: flex; flex-direction: column; flex: 1; width: 100%; max-width: 1500px; min-width: 0; min-height: 0; margin: 0 auto; padding: 28px 32px; overflow: hidden; }
+.heading { flex: 0 0 auto; margin-bottom: 24px; }
+.heading p { margin: 0 0 9px; color: #087dc1; font-size: 10px; font-weight: 700; letter-spacing: .13em; }
+.heading h1 { margin: 0; font-size: clamp(24px, 3vw, 30px); font-weight: 600; letter-spacing: -.035em; }
+.card { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; flex: 1; min-width: 0; min-height: 0; overflow: hidden; border: 1px solid #dce7ef; border-radius: 14px; background: #fff; box-shadow: 0 4px 20px rgb(9 62 94 / 3%); }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 24px; }
+.toolbar h2 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 17px; font-weight: 600; }
+.toolbar h2 span { padding: 3px 9px; border-radius: 6px; background: #eaf5fc; color: #087dc1; font-size: 12px; }
+.toolbar p { margin: 0; color: #758594; font-size: 12px; }
+.tableScroll { min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.table { width: 100%; min-width: 760px; border-collapse: separate; border-spacing: 0; text-align: left; font-size: 13px; }
+.table th, .table td { padding: 16px; border-top: 1px solid #e8eef3; vertical-align: top; }
+.table th { position: sticky; z-index: 1; top: 0; padding-block: 14px; background: #f6f9fc; color: #6a7e8d; font-size: 11px; font-weight: 600; white-space: nowrap; box-shadow: 0 1px 0 #e8eef3; }
+.table td { min-width: 110px; max-width: 380px; overflow-wrap: anywhere; white-space: pre-wrap; line-height: 1.7; }
+.table tbody tr:hover { background: #fbfdff; }
+.table .empty { padding: 60px 24px; text-align: center; }
+.empty h3 { margin: 0 0 10px; font-size: 18px; }
+.empty p { margin: 0; color: #758594; }
+.footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 24px; border-top: 1px solid #e8eef3; }
+.footer p { margin: 0; color: #758594; font-size: 12px; }
+.footer strong { color: #315a72; font-weight: 500; }
+.pagination, .pageGroup { display: flex; align-items: center; gap: 5px; }
+.pagination { flex-wrap: wrap; }
+.pagination a, .pagination > span[aria-disabled], .current { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; min-height: 34px; padding: 6px 10px; border: 1px solid #dce7ef; border-radius: 6px; color: #315a72; font-size: 12px; text-decoration: none; }
+.pagination a:hover { border-color: #087dc1; background: #eff8fd; color: #087dc1; }
+.pagination > span[aria-disabled] { border-color: #edf1f5; color: #acb8c2; }
+.current { border-color: #087dc1; background: #087dc1; color: #fff; }
+.ellipsis { padding-inline: 4px; color: #758594; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.loading { display: grid; place-items: center; height: 100dvh; padding: 24px; background: #f5f8fc; color: #647586; text-align: center; }
+.loading a { color: #087dc1; }
+.page :is(a, button, [tabindex]):focus-visible { outline: 3px solid #0081d5; outline-offset: 3px; }
+@media (max-width: 600px) { .header { flex-basis: 68px; padding: 12px 16px; } .headerActions > a { display: none; } .content { padding: 20px 16px; } .heading { margin-bottom: 18px; } .toolbar, .footer { padding: 16px; } }
+@media (max-height: 600px) { .content { padding-block: 12px; } .heading { margin-bottom: 12px; } .toolbar, .footer { padding-block: 10px; } }
