@@ -24,10 +24,10 @@ export function Hero({ variant = "default", eyebrow, title, description, backgro
               {actions.map((action, index) => {
                 const content = <>{action.icon && <HeroIcon name={action.icon} />}{action.label}</>;
                 const actionClass = `${styles.action} ${styles[action.variant]}`;
-                return action.href ? (
-                  <Link key={index} href={action.href} className={actionClass}>{content}</Link>
+                return action.href.startsWith("tel:") ? (
+                  <a key={index} href={action.href} className={actionClass}>{content}</a>
                 ) : (
-                  <button key={index} type="button" className={actionClass} disabled>{content}</button>
+                  <Link key={index} href={action.href} className={actionClass}>{content}</Link>
                 );
               })}
             </div>

@@ -1,3 +1,4 @@
+import { businessAddressLines, businessAddress } from "@/data/business";
 import type { HeroProps } from "@/components/Hero/Hero.types";
 import type { ImageTextSectionProps } from "@/components/ImageTextSection/ImageTextSection.types";
 import type { ServicesSectionProps } from "@/components/ServicesSection/ServicesSection.types";
@@ -271,7 +272,7 @@ export const motTestData = {
     "title": "Visit A2Z MOT Testing",
     "description": "",
     "businessName": "A2Z MOT Testing",
-    "address": "Unit 2, Twyford Road, Bishop’s Stortford, CM23 3LJ",
+    "address": businessAddress,
     "locationDetails": [],
     "directionsLabel": "Get Directions",
     "mapsLabel": "Open in Google Maps",
@@ -340,7 +341,7 @@ export const motTestData = {
       {
         "id": "mot-location",
         "question": "Where is A2Z MOT Testing located?",
-        "answer": "You can find us at Unit 2, Twyford Road, Bishop’s Stortford, CM23 3LJ. Use the directions link above to plan your journey, and call us to confirm current opening hours."
+        "answer": "You can find us at A2Z MOT Testing LTD, Twyford Industrial Estate, Unit 2 Twyford Rd, Bishop's Stortford CM23 3LJ, United Kingdom. Use the directions link above to plan your journey, and call us to confirm current opening hours."
       }
     ]
   },
@@ -508,10 +509,7 @@ export const motTestData = {
     ],
     "contact": {
       "title": "Contact Information",
-      "address": [
-        "UNIT 2 Twyford road, Bishops Stortford,",
-        "CM23 3LJ"
-      ],
+      "address": businessAddressLines,
       "phones": [
         {
           "label": "0127-975-777-7",

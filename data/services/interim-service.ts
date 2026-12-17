@@ -1,3 +1,4 @@
+import { businessAddressLines } from "@/data/business";
 import type { ServiceDetailData } from "./types";
 
 export const interimServiceData = {
@@ -503,10 +504,7 @@ export const interimServiceData = {
     ],
     "contact": {
       "title": "Contact Information",
-      "address": [
-        "UNIT 2 Twyford road, Bishops Stortford,",
-        "CM23 3LJ"
-      ],
+      "address": businessAddressLines,
       "phones": [
         {
           "label": "0127-975-777-7",

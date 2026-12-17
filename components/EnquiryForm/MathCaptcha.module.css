@@ -1,0 +1,11 @@
+.captcha { min-width: 0; margin: 22px 0 0; padding: 16px; border: 1px solid #d8e6f0; border-radius: 10px; background: #f4faff; }
+.captcha legend { padding-inline: 6px; color: #093e5e; font-size: 14px; font-weight: 600; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.controls label { color: #315a72; font-size: 14px; }
+.controls strong { color: #093e5e; font-family: var(--font-geist-mono), monospace; font-size: 17px; }
+.controls input { box-sizing: border-box; flex: 1 1 160px; width: 180px; min-width: 120px; height: 42px; padding: 8px 12px; border: 1px solid #c7d4e7; border-radius: 8px; background: #fff; color: #29343f; font: inherit; font-size: 16px; }
+.controls button { display: grid; place-items: center; flex: 0 0 42px; width: 42px; height: 42px; padding: 0; border: 1px solid #c7d4e7; border-radius: 50%; background: #fff; color: #087dc1; cursor: pointer; }
+.controls button:hover:not(:disabled) { border-color: #087dc1; background: #eaf5fc; }
+.controls button:disabled, .controls input:disabled { opacity: .55; cursor: wait; }
+.captcha p { margin: 10px 0 0; color: #647586; font-size: 12px; line-height: 1.6; }
+.captcha :is(input, button):focus-visible { outline: 3px solid #0081d5; outline-offset: 3px; }

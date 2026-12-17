@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { LinkedAddressText } from "@/components/AddressLink/AddressLink";
 import type { FaqSectionProps } from "./FaqSection.types";
 import styles from "./FaqSection.module.css";
 
@@ -42,7 +43,7 @@ export function FaqSection({ eyebrow, title, description, items, defaultOpenId, 
                   </button>
                 </h3>
                 <div id={answerId} role="region" aria-labelledby={questionId} hidden={!isOpen} className={styles.answer}>
-                  <p>{item.answer}</p>
+                  <p><LinkedAddressText text={item.answer} /></p>
                 </div>
               </div>
             );

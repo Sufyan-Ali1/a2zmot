@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { AddressLink } from "@/components/AddressLink/AddressLink";
 import Link from "next/link";
 import { FooterIcon } from "./FooterIcon";
 import type { FooterProps } from "./Footer.types";
@@ -28,7 +29,7 @@ export function Footer({ brand, linkGroups, contact, copyright, legalLinks, clas
           <div>
             <h2 className={styles.heading}>{contact.title}</h2>
             <address className={styles.contact}>
-              <div className={styles.contactRow}><FooterIcon name="location" /><p>{contact.address.map((line, index) => <span className={styles.addressLine} key={index}>{line}</span>)}</p></div>
+              <div className={styles.contactRow}><FooterIcon name="location" /><AddressLink>{contact.address.map((line, index) => <span className={styles.addressLine} key={index}>{line}</span>)}</AddressLink></div>
               {contact.phones.length > 0 && <div className={styles.contactRow}><FooterIcon name="phone" /><ul className={styles.phones}>{contact.phones.map((phone, index) => <li key={index}><a href={phone.href}>{phone.label}</a></li>)}</ul></div>}
               <div className={styles.contactRow}><FooterIcon name="email" /><a className={styles.email} href={contact.email.href}>{contact.email.label}</a></div>
               {contact.hours.length > 0 && <div className={styles.contactRow}><FooterIcon name="clock" /><dl className={styles.hours}>{contact.hours.map((row, index) => <div key={index}><dt>{row.days}</dt><dd>{row.time}</dd></div>)}</dl></div>}

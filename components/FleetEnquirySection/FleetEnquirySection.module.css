@@ -30,6 +30,8 @@
 .field textarea { min-height: 114px; height: 114px; resize: vertical; }
 .submit { display: block; width: 100%; min-height: 48px; margin-top: 22px; padding: 12px 20px; border: 0; border-radius: 8px; background: #087dc1; color: #fff; font: inherit; font-size: 15px; font-weight: 600; line-height: 24px; cursor: pointer; box-shadow: 0 5px 10px rgb(12 54 75 / 12%); transition: background-color 150ms ease; }
 .submit:hover { background: #005b8f; }
+.submit:disabled { opacity: .6; cursor: not-allowed; }
+.status:empty { display: none; }
 .privacy, .status { margin: 16px 0 0; color: #596779; font-size: 14px; line-height: 20px; }
 .status a { color: #087dc1; overflow-wrap: anywhere; text-decoration: underline; }
 .section :is(input, textarea, button, a):focus-visible { outline: 3px solid #0081d5; outline-offset: 3px; }

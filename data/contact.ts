@@ -1,3 +1,4 @@
+import { businessAddressLines, businessAddress, businessDirectionsUrl } from "@/data/business";
 import type { ContactSectionProps } from "@/components/ContactSection/ContactSection.types";
 import type { ContactInformationProps } from "@/components/ContactInformation/ContactInformation.types";
 import type { GarageLocationProps } from "@/components/GarageLocation/GarageLocation.types";
@@ -38,17 +39,11 @@ export const contactPageData = {
         "href": "tel:01279757777"
       },
       "email": "a2zmottesting@gmail.com",
-      "address": "Unit 2, Twyford Road, Bishop’s Stortford, CM23 3LJ"
+      "address": businessAddress
     },
     "form": {
       "title": "Send Us an Enquiry",
-      "description": "Fields marked with * are required so we can reply to your enquiry.",
-      "subjects": [
-        "MOT & Vehicle Testing",
-        "Vehicle Servicing",
-        "Vehicle Repairs",
-        "General Enquiries"
-      ]
+      "description": "Fields marked with * are required so we can reply to your enquiry."
     }
   },
   "information": {
@@ -79,11 +74,11 @@ export const contactPageData = {
       {
         "title": "Visit Our Garage",
         "icon": "location",
-        "detail": "Unit 2, Twyford Road, Bishop’s Stortford, CM23 3LJ",
+        "detail": businessAddress,
         "description": "Find our garage in Bishop's Stortford and plan your visit.",
         "action": {
           "label": "Get Directions",
-          "href": "https://www.google.com/maps/dir/?api=1&destination=Unit%202%2C%20Twyford%20Road%2C%20Bishop%E2%80%99s%20Stortford%2C%20CM23%203LJ",
+          "href": businessDirectionsUrl,
           "external": true
         }
       },
@@ -117,7 +112,7 @@ export const contactPageData = {
     "title": "Visit Our Garage in Bishop’s Stortford",
     "description": "Looking for a local MOT testing centre or automotive garage? Find A2Z MOT Testing in Bishop's Stortford and plan your visit using the location details below.",
     "businessName": "A2Z MOT Testing",
-    "address": "Unit 2, Twyford Road, Bishop’s Stortford, CM23 3LJ",
+    "address": businessAddress,
     "locationDetails": [
       {
         "label": "Town",
@@ -269,10 +264,7 @@ export const contactPageData = {
     ],
     "contact": {
       "title": "Contact Information",
-      "address": [
-        "UNIT 2 Twyford road, Bishops Stortford,",
-        "CM23 3LJ"
-      ],
+      "address": businessAddressLines,
       "phones": [
         {
           "label": "0127-975-777-7",

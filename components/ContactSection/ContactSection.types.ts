@@ -6,6 +6,6 @@ export type ContactSectionProps = {
   description: string;
   services: readonly { title: string; description: string; icon: ContactIconName }[];
   contact: { phone: { label: string; href: string }; email: string; address: string };
-  form: { title: string; description: string; subjects: readonly string[] };
+  form: { title: string; description: string };
   className?: string;
 };
