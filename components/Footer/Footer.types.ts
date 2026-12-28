@@ -1,5 +1,5 @@
 export type FooterLink = { label: string; href: string };
-export type FooterIconName = "facebook" | "globe" | "location" | "phone" | "email" | "clock";
+export type FooterIconName = "facebook" | "instagram" | "globe" | "location" | "phone" | "email" | "clock";
 
 export type FooterProps = {
   brand: {

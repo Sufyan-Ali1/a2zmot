@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import type { ReviewItem } from "../ReviewsGrid/ReviewsGrid.types";
 import shared from "../HomeSections/HomeSections.module.css";
 import styles from "./ReviewsSection.module.css";
 
@@ -9,7 +10,7 @@ export interface ReviewsSectionProps {
   eyebrow: string;
   title: string;
   action: { label: string; href: string };
-  items: { id: string; name: string; text: string }[];
+  items: readonly ReviewItem[];
 }
 
 function Arrow({ direction }: { direction: "left" | "right" }) {
@@ -36,19 +37,19 @@ export function ReviewsSection({ eyebrow, title, action, items }: ReviewsSection
           {ordered.slice(0, 3).map((item) => (
             <article className={styles.card} key={item.id}>
               <div className={styles.identity}>
-                <span className={styles.avatar} aria-hidden="true">G</span>
-                <div><h3>{item.name}</h3><p className={styles.subtitle}>Awaiting verified Google review</p></div>
+                <span className={styles.avatar} aria-hidden="true">{item.avatar}</span>
+                <div><h3>{item.name}</h3><p className={styles.subtitle}>{item.subtitle}</p></div>
                 <span className={styles.google} aria-hidden="true">G</span>
               </div>
-              <div className={styles.stars} aria-hidden="true">★ ★ ★ ★ ★</div>
+              {item.rating && <div className={styles.stars} role="img" aria-label={`${item.rating} / 5`}>{Array.from({ length: item.rating }, () => "★").join(" ")}</div>}
               <p className={styles.text}>{item.text}</p>
-              <p className={styles.status}>Review placeholder · No rating published</p>
+              {item.status && <p className={styles.status}>{item.status}</p>}
             </article>
           ))}
         </div>
         <div className={styles.footer}>
           <div className={styles.dots} aria-label="Choose review">
-            {items.map((item, itemIndex) => <button key={item.id} type="button" className={itemIndex === index ? styles.active : undefined} aria-label={`Show review slot ${itemIndex + 1}`} aria-current={itemIndex === index ? "true" : undefined} onClick={() => setIndex(itemIndex)} />)}
+            {items.map((item, itemIndex) => <button key={item.id} type="button" className={itemIndex === index ? styles.active : undefined} aria-label={`Show review from ${item.name}`} aria-current={itemIndex === index ? "true" : undefined} onClick={() => setIndex(itemIndex)} />)}
           </div>
           <Link href={action.href} className={shared.button}>{action.label}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 3h7v7m0-7L10 14m0-11H4a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-6" /></svg></Link>
         </div>

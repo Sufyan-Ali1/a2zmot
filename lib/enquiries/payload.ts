@@ -3,6 +3,8 @@ export const FLEET_MESSAGE_MAX_LENGTH = 4500;
 
 export function buildContactPayload(data: FormData, form: "contact" | "fleet") {
   const text = (name: string) => String(data.get(name) ?? "").trim();
+  const combined = data.has("appointmentDateTime")
+    ? text("appointmentDateTime").match(/^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})$/) : null;
   let message = text("message");
   if (form === "fleet") {
     const selected = (name: string) => data.getAll(name).map(String).join(", ") || "Not specified";
@@ -17,6 +19,7 @@ export function buildContactPayload(data: FormData, form: "contact" | "fleet") {
   return {
     fullName: text("fullName"), phone: text("phone"), email: text("email"),
     postcode: text("postcode"), registration: text("registration"),
-    appointmentDate: text("appointmentDate"), message,
+    appointmentDate: data.has("appointmentDateTime") ? combined?.[1] ?? "" : text("appointmentDate"),
+    appointmentTime: data.has("appointmentDateTime") ? combined?.[2] ?? "" : text("appointmentTime"), message,
   };
 }

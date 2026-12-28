@@ -7,7 +7,7 @@ import styles from "@/app/admin/login/page.module.css";
 
 export function PasswordLoginForm() {
   const router = useRouter();
-  const { setTable } = useExternalEnquiries();
+  const { setTable, setRefreshPassword } = useExternalEnquiries();
   const [showPassword, setShowPassword] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
@@ -16,7 +16,7 @@ export function PasswordLoginForm() {
     event.preventDefault();
     if (pending) return;
     const form = event.currentTarget;
-    const password = new FormData(form).get("password");
+    const password = String(new FormData(form).get("password") ?? "");
     setError("");
     setTable(null);
     setPending(true);
@@ -35,6 +35,7 @@ export function PasswordLoginForm() {
       }
       form.reset();
       setTable(result.data);
+      setRefreshPassword(password);
       router.replace("/android/apis/display_data");
     } catch { setError("Unable to connect. Please try again."); }
     finally { setPending(false); }

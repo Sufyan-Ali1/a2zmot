@@ -18,7 +18,7 @@ export function Footer({ brand, linkGroups, contact, copyright, legalLinks, clas
             <p className={styles.description}>{brand.description}</p>
             {brand.socials.length > 0 && <ul className={styles.socials}>
               {brand.socials.map((social, index) => <li key={index}>
-                {social.href ? <a href={social.href} className={styles.social} aria-label={social.label}><FooterIcon name={social.icon} /></a> : <span className={styles.social} role="img" aria-label={social.label}><FooterIcon name={social.icon} /></span>}
+                {social.href ? <a href={social.href} className={styles.social} aria-label={social.label} target={/^https?:\/\//.test(social.href) ? "_blank" : undefined} rel={/^https?:\/\//.test(social.href) ? "noopener noreferrer" : undefined}><FooterIcon name={social.icon} /></a> : <span className={styles.social} role="img" aria-label={social.label}><FooterIcon name={social.icon} /></span>}
               </li>)}
             </ul>}
           </div>

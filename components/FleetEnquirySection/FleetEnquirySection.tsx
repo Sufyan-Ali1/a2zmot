@@ -5,8 +5,9 @@ import { useId, type FormEvent } from "react";
 import { useEnquirySubmission } from "@/components/EnquiryForm/useEnquirySubmission";
 import { MathCaptcha } from "@/components/EnquiryForm/MathCaptcha";
 import { Honeypot } from "@/components/EnquiryForm/Honeypot";
+import { AppointmentDateTime } from "@/components/EnquiryForm/AppointmentDateTime";
 import { vehicleTypes, fleetServices as services } from "@/lib/enquiries/validation";
-import { MotDatePicker, todayInLondon } from "@/components/MotDatePicker/MotDatePicker";
+import { minimumAppointmentDateTime } from "@/lib/enquiries/appointment-date";
 import { FLEET_MESSAGE_MAX_LENGTH } from "@/lib/enquiries/payload";
 import styles from "./FleetEnquirySection.module.css";
 
@@ -22,8 +23,8 @@ export function FleetEnquirySection({ email }: { email: string }) {
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const dateInput = event.currentTarget.elements.namedItem("appointmentDate") as HTMLInputElement;
-    dateInput.min = todayInLondon();
+    const dateInput = event.currentTarget.elements.namedItem("appointmentDateTime") as HTMLInputElement;
+    dateInput.min = minimumAppointmentDateTime();
     if (!event.currentTarget.reportValidity()) return;
     void enquiry.submit(event.currentTarget);
   }
@@ -66,7 +67,7 @@ export function FleetEnquirySection({ email }: { email: string }) {
                 <input id={`${id}-email`} name="email" type="email" autoComplete="email" placeholder="name@company.co.uk" required maxLength={254} />
               </div>
             </div>
-            <div className={styles.field} style={{ marginTop: 20 }}><MotDatePicker required={true} /></div>
+            <div className={styles.field} style={{ marginTop: 20 }}><AppointmentDateTime /></div>
             <fieldset className={styles.options}>
               <legend>Vehicle Types</legend>
               <div className={styles.vehicleOptions}>

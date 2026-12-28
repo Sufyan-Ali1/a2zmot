@@ -16,6 +16,28 @@
 .toolbar h2 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 17px; font-weight: 600; }
 .toolbar h2 span { padding: 3px 9px; border-radius: 6px; background: #eaf5fc; color: #087dc1; font-size: 12px; }
 .toolbar p { margin: 0; color: #758594; font-size: 12px; }
+.tableActions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.tableActions button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 9px 13px; border: 1px solid #dce7ef; border-radius: 7px; background: #fff; color: #315a72; font: inherit; font-size: 12px; cursor: pointer; }
+.tableActions .refreshButton:hover:not(:disabled) { border-color: #087dc1; background: #eff8fd; color: #087dc1; }
+.tableActions button:disabled { opacity: .55; cursor: not-allowed; }
+.tableActions .clearButton { border-color: #ecd9d9; color: #ad4848; }
+.toolbar .refreshStatus:empty { display: none; }
+.toolbar .refreshStatus, .toolbar .refreshError { max-width: 540px; margin-top: 8px; line-height: 1.6; }
+.refreshError { color: #a33535 !important; font-size: 13px; line-height: 1.6; }
+.spinning { animation: refresh-spin 1s linear infinite; }
+@keyframes refresh-spin { to { transform: rotate(360deg); } }
+.passwordDialog { width: min(420px, calc(100% - 32px)); padding: 28px; border: 1px solid #dce7ef; border-radius: 14px; background: #fff; color: #093e5e; box-shadow: 0 20px 60px rgb(9 62 94 / 20%); }
+.passwordDialog::backdrop { background: rgb(9 40 63 / 40%); }
+.passwordDialog h2 { margin: 0 0 10px; font-size: 20px; font-weight: 600; }
+.passwordDialog p { margin: 0 0 22px; color: #758594; font-size: 13px; line-height: 1.7; }
+.passwordDialog label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 600; }
+.passwordDialog input { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid #d2dee8; border-radius: 8px; color: #193e56; font: inherit; font-size: 16px; }
+.passwordDialog .refreshError { margin-top: 12px; }
+.dialogActions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px; }
+.dialogActions button { min-height: 40px; padding: 10px 14px; border: 1px solid #dce7ef; border-radius: 7px; background: #fff; color: #315a72; font: inherit; font-size: 12px; cursor: pointer; }
+.dialogActions button[type="submit"] { border-color: #087dc1; background: #087dc1; color: #fff; }
+.dialogActions button:disabled { opacity: .55; cursor: wait; }
+@media (prefers-reduced-motion: reduce) { .spinning { animation: none; } }
 .tableScroll { min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
 .table { width: 100%; min-width: 760px; border-collapse: separate; border-spacing: 0; text-align: left; font-size: 13px; }
 .table th, .table td { padding: 16px; border-top: 1px solid #e8eef3; vertical-align: top; }

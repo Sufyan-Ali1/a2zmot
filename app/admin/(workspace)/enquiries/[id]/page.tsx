@@ -38,6 +38,8 @@ async function EnquiryDetails({ params, searchParams }: Props) {
   const detail = (key: string) => typeof details[key] === "string" ? details[key] as string : "";
   const choices = (key: string) => Array.isArray(details[key]) ? (details[key] as unknown[]).filter((item) => typeof item === "string").join(", ") : "";
   const requestedDate = detail("appointmentDate");
+  const requestedTime = detail("appointmentTime");
+  const hasTime = /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(requestedTime);
   const parsedDate = new Date(`${requestedDate}T12:00:00Z`);
   const hasAppointment = !!requestedDate && Number.isFinite(parsedDate.getTime());
   const businessName = detail("businessName");
@@ -68,8 +70,8 @@ async function EnquiryDetails({ params, searchParams }: Props) {
           <aside className={styles.sidebar} aria-label="Enquiry summary">
             <section className={styles.card} aria-labelledby="vehicle-title">
               <h2 id="vehicle-title">Vehicle &amp; appointment</h2>
-              <dl className={styles.fields}><Field label="Vehicle registration"><span className={styles.registration}>{detail("registration") || "Not provided"}</span></Field><Field label="Postcode">{detail("postcode") || "Not provided"}</Field><Field label="Requested date">{hasAppointment ? <time dateTime={requestedDate}>{appointmentFormat.format(parsedDate)}</time> : "Not provided"}</Field></dl>
-              {hasAppointment && <p className={styles.dateNote}><span aria-hidden="true">ⓘ</span> The requested date is subject to availability and confirmation.</p>}
+              <dl className={styles.fields}><Field label="Vehicle registration"><span className={styles.registration}>{detail("registration") || "Not provided"}</span></Field><Field label="Postcode">{detail("postcode") || "Not provided"}</Field><Field label="Requested date">{hasAppointment ? <time dateTime={requestedDate}>{appointmentFormat.format(parsedDate)}</time> : "Not provided"}</Field><Field label="Requested time">{hasTime ? <><time dateTime={requestedTime}>{requestedTime}</time><span className={styles.timezone}>UK local time</span></> : "Not provided"}</Field></dl>
+              {hasAppointment && <p className={styles.dateNote}><span aria-hidden="true">ⓘ</span> The requested date and time are subject to availability and confirmation.</p>}
             </section>
             <section className={styles.card}><h2>Enquiry overview</h2><dl className={`${styles.fields} ${styles.overview}`}><Field label="Received"><time dateTime={entry.created_at.toISOString()}>{receivedFormat.format(entry.created_at)}</time><span className={styles.timezone}>London time</span></Field><Field label="Submitted via">{entry.source === "website" ? "Website form" : "API"}</Field><Field label="Reference"><span className={styles.reference}>{entry.id}</span></Field></dl></section>
           </aside>

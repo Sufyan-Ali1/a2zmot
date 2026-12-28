@@ -1,4 +1,4 @@
-import { businessAddressLines } from "@/data/business";
+import { businessAddressLines, businessFacebookUrl, businessInstagramUrl } from "@/data/business";
 import type { ServiceDetailData } from "./types";
 
 export const wheelTyresData = {
@@ -434,11 +434,13 @@ export const wheelTyresData = {
       "socials": [
         {
           "label": "Facebook",
-          "icon": "facebook"
+          "icon": "facebook",
+          "href": businessFacebookUrl
         },
         {
-          "label": "Website",
-          "icon": "globe"
+          "label": "Instagram",
+          "icon": "instagram",
+          "href": businessInstagramUrl
         }
       ]
     },

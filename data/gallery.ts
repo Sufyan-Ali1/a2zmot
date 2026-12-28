@@ -1,4 +1,4 @@
-import { businessAddressLines } from "@/data/business";
+import { businessAddressLines, businessFacebookUrl, businessInstagramUrl } from "@/data/business";
 import type { Metadata } from "next";
 import type { HeroProps } from "@/components/Hero/Hero.types";
 import type { GallerySectionProps } from "@/components/GallerySection/GallerySection";
@@ -233,11 +233,13 @@ export const galleryPageData = {
       "socials": [
         {
           "label": "Facebook",
-          "icon": "facebook"
+          "icon": "facebook",
+          "href": businessFacebookUrl
         },
         {
-          "label": "Website",
-          "icon": "globe"
+          "label": "Instagram",
+          "icon": "instagram",
+          "href": businessInstagramUrl
         }
       ]
     },

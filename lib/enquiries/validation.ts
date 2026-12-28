@@ -38,7 +38,10 @@ export function validateEnquiry(input: unknown): { enquiry: Enquiry; errors?: ne
   const today = `${part("year")}-${part("month")}-${part("day")}`;
   if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(`${date}T12:00:00Z`)) || new Date(`${date}T12:00:00Z`).toISOString().slice(0, 10) !== date || date < today) errors.appointmentDate = "Choose today or a future date.";
   details.appointmentDate = date;
-  const allowed = ["fullName", "phone", "email", "message", "postcode", "registration", "appointmentDate"];
+  const time = text("appointmentTime", 5);
+  if (!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time)) errors.appointmentTime = "Choose a valid time in HH:mm format (UK local time).";
+  details.appointmentTime = time;
+  const allowed = ["fullName", "phone", "email", "message", "postcode", "registration", "appointmentDate", "appointmentTime"];
   if (Object.keys(values).some((name) => !allowed.includes(name))) errors.form = "The request contains unsupported fields.";
   return Object.keys(errors).length ? { errors } : { enquiry: { type: "contact", fullName, phone, email, message, details } };
 }

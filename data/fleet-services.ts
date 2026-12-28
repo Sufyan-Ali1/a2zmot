@@ -1,4 +1,4 @@
-import { businessAddressLines } from "@/data/business";
+import { businessAddressLines, businessFacebookUrl, businessInstagramUrl } from "@/data/business";
 import type { HeroProps } from "@/components/Hero/Hero.types";
 import type { ImageTextSectionProps } from "@/components/ImageTextSection/ImageTextSection.types";
 import type { FaqSectionProps } from "@/components/FaqSection/FaqSection.types";
@@ -342,11 +342,13 @@ export const fleetSupportData = {
       "socials": [
         {
           "label": "Facebook",
-          "icon": "facebook"
+          "icon": "facebook",
+          "href": businessFacebookUrl
         },
         {
-          "label": "Website",
-          "icon": "globe"
+          "label": "Instagram",
+          "icon": "instagram",
+          "href": businessInstagramUrl
         }
       ]
     },

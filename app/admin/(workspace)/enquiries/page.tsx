@@ -38,18 +38,20 @@ async function AdminWorkspace({ searchParams }: { searchParams: SearchParams }) 
             <div className={styles.tableScroll} role="region" aria-label="Enquiries table" tabIndex={0}>
               <table className={styles.table}>
                 <caption className={styles.srOnly}>Customer enquiries, page {data.page} of {data.pageCount}. Ten entries per page.</caption>
-                <thead><tr><th scope="col">Customer</th><th scope="col">Phone</th><th scope="col">Reg number</th><th scope="col">Desired date</th><th scope="col">Details</th></tr></thead>
+                <thead><tr><th scope="col">Customer</th><th scope="col">Phone</th><th scope="col">Reg number</th><th scope="col">Desired date &amp; time</th><th scope="col">Details</th></tr></thead>
                 <tbody>
                   {data.entries.map((entry) => {
                     const detail = (key: string) => typeof entry.details[key] === "string" ? entry.details[key] as string : "";
                     const preferredDate = detail("appointmentDate");
+                    const preferredTime = detail("appointmentTime");
+                    const hasTime = /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(preferredTime);
                     const parsedDate = new Date(`${preferredDate}T12:00:00Z`);
                     return (
                       <tr key={entry.id} data-enquiry-id={entry.id}>
                         <th scope="row"><span className={styles.customer}>{entry.full_name}</span><span className={styles.secondary}>{entry.email}</span></th>
                         <td className={styles.phone}>{entry.phone}</td>
                         <td><span className={styles.registration}>{detail("registration") || "—"}</span></td>
-                        <td className={styles.date}>{preferredDate && Number.isFinite(parsedDate.getTime()) ? <time dateTime={preferredDate}>{dateFormat.format(parsedDate)}</time> : "Not provided"}</td>
+                        <td className={styles.date}>{preferredDate && Number.isFinite(parsedDate.getTime()) ? <time dateTime={preferredDate}>{dateFormat.format(parsedDate)}</time> : "Not provided"}<span className={styles.secondary}>{hasTime ? <><time dateTime={preferredTime}>{preferredTime}</time> UK time</> : "Time not provided"}</span></td>
 
                         <td><Link prefetch={false} href={`/admin/enquiries/${entry.id}?${new URLSearchParams({ page: String(data.page), ...(search ? { search } : {}) })}`} className={styles.viewLink} aria-label={`View enquiry from ${entry.full_name}`}>View enquiry <span aria-hidden="true">→</span></Link></td>
                       </tr>

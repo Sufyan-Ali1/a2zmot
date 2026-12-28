@@ -4,7 +4,6 @@ import { isIP } from "node:net";
 import { checkEnquiryApiCredentials } from "./api-auth";
 import { consumeEnquiryLimit, saveEnquiry } from "./db";
 import { enquiryJson, readEnquiryJson, RequestError } from "./http";
-import { verifyMathCaptcha } from "./captcha";
 import { validateEnquiry } from "./validation";
 
 async function limit(key: string, maximum: number, seconds: number) {
@@ -30,8 +29,6 @@ export async function receiveEnquiry(request: Request, source: "api" | "website"
     const input = await readEnquiryJson(request);
     if (!input || typeof input !== "object" || Array.isArray(input)) return enquiryJson({ error: "Send a JSON object." }, 400);
     const values = { ...input } as Record<string, unknown>;
-    const captchaId = values.captchaId;
-    const captchaAnswer = values.captchaAnswer;
     if (source === "website") {
       if (values.website !== undefined && values.website !== "") return enquiryJson({ error: "Unable to accept this enquiry." }, 400);
       delete values.website;
@@ -53,7 +50,6 @@ export async function receiveEnquiry(request: Request, source: "api" | "website"
         const perAddress = await limit(`website:ip:${fingerprint}`, 5, 900);
         if (perAddress) return perAddress;
       }
-      await verifyMathCaptcha(captchaId, captchaAnswer);
     }
     const saved = await saveEnquiry(validated.enquiry, source);
     return enquiryJson({ success: true, ...saved }, 201);

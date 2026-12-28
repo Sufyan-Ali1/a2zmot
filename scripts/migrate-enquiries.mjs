@@ -10,7 +10,7 @@ if (!process.env.DATABASE_URL) {
 const client = new pg.Client({ connectionString: process.env.DATABASE_URL, connectionTimeoutMillis: 5000 });
 try {
   await client.connect();
-  for (const file of ["001-enquiries.sql", "002-enquiry-captchas.sql", "003-admin-users.sql"]) {
+  for (const file of ["001-enquiries.sql", "003-admin-users.sql"]) {
     await client.query(await readFile(new URL(`../db/${file}`, import.meta.url), "utf8"));
   }
   console.log("Enquiry database migration completed.");

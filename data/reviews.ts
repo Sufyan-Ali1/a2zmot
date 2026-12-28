@@ -1,4 +1,5 @@
-import { businessAddressLines } from "@/data/business";
+import { customerReviews } from "@/data/customer-reviews";
+import { businessAddressLines, businessFacebookUrl, businessInstagramUrl } from "@/data/business";
 import type { Metadata } from "next";
 import type { HeroProps } from "@/components/Hero/Hero.types";
 import type { ReviewsGridProps } from "@/components/ReviewsGrid/ReviewsGrid.types";
@@ -36,104 +37,7 @@ export const reviewsPageData = {
   "reviews": {
     "label": "Customer reviews",
     "emptyMessage": "Customer reviews will appear here when available.",
-    "items": [
-      {
-        "name": "Google Review Slot 1",
-        "text": "Connect your verified A2Z MOT Testing Google Business Profile to display genuine customer reviews, ratings, and review dates here.",
-        "id": "review-slot-1",
-        "avatar": "G",
-        "subtitle": "Google Business Profile · Review placeholder",
-        "status": "Verified Review Feed Ready"
-      },
-      {
-        "name": "Google Review Slot 2",
-        "text": "Genuine motorist feedback from Bishop’s Stortford appears here once linked to your live Google Reviews feed.",
-        "id": "review-slot-2",
-        "avatar": "G",
-        "subtitle": "Google Business Profile · Review placeholder",
-        "status": "Verified Review Feed Ready"
-      },
-      {
-        "name": "Google Review Slot 3",
-        "text": "Display authentic customer testimonials for MOT testing, servicing, and repairs without fabricated ratings.",
-        "id": "review-slot-3",
-        "avatar": "G",
-        "subtitle": "Google Business Profile · Review placeholder",
-        "status": "Verified Review Feed Ready"
-      },
-      {
-        "name": "Google Review Slot 1",
-        "text": "Connect your verified A2Z MOT Testing Google Business Profile to display genuine customer reviews, ratings, and review dates here.",
-        "id": "review-slot-4",
-        "avatar": "G",
-        "subtitle": "Google Business Profile · Review placeholder",
-        "status": "Verified Review Feed Ready"
-      },
-      {
-        "name": "Google Review Slot 2",
-        "text": "Genuine motorist feedback from Bishop’s Stortford appears here once linked to your live Google Reviews feed.",
-        "id": "review-slot-5",
-        "avatar": "G",
-        "subtitle": "Google Business Profile · Review placeholder",
-        "status": "Verified Review Feed Ready"
-      },
-      {
-        "name": "Google Review Slot 3",
-        "text": "Display authentic customer testimonials for MOT testing, servicing, and repairs without fabricated ratings.",
-        "id": "review-slot-6",
-        "avatar": "G",
-        "subtitle": "Google Business Profile · Review placeholder",
-        "status": "Verified Review Feed Ready"
-      },
-      {
-        "name": "Google Review Slot 1",
-        "text": "Connect your verified A2Z MOT Testing Google Business Profile to display genuine customer reviews, ratings, and review dates here.",
-        "id": "review-slot-7",
-        "avatar": "G",
-        "subtitle": "Google Business Profile · Review placeholder",
-        "status": "Verified Review Feed Ready"
-      },
-      {
-        "name": "Google Review Slot 2",
-        "text": "Genuine motorist feedback from Bishop’s Stortford appears here once linked to your live Google Reviews feed.",
-        "id": "review-slot-8",
-        "avatar": "G",
-        "subtitle": "Google Business Profile · Review placeholder",
-        "status": "Verified Review Feed Ready"
-      },
-      {
-        "name": "Google Review Slot 3",
-        "text": "Display authentic customer testimonials for MOT testing, servicing, and repairs without fabricated ratings.",
-        "id": "review-slot-9",
-        "avatar": "G",
-        "subtitle": "Google Business Profile · Review placeholder",
-        "status": "Verified Review Feed Ready"
-      },
-      {
-        "name": "Google Review Slot 1",
-        "text": "Connect your verified A2Z MOT Testing Google Business Profile to display genuine customer reviews, ratings, and review dates here.",
-        "id": "review-slot-10",
-        "avatar": "G",
-        "subtitle": "Google Business Profile · Review placeholder",
-        "status": "Verified Review Feed Ready"
-      },
-      {
-        "name": "Google Review Slot 2",
-        "text": "Genuine motorist feedback from Bishop’s Stortford appears here once linked to your live Google Reviews feed.",
-        "id": "review-slot-11",
-        "avatar": "G",
-        "subtitle": "Google Business Profile · Review placeholder",
-        "status": "Verified Review Feed Ready"
-      },
-      {
-        "name": "Google Review Slot 3",
-        "text": "Display authentic customer testimonials for MOT testing, servicing, and repairs without fabricated ratings.",
-        "id": "review-slot-12",
-        "avatar": "G",
-        "subtitle": "Google Business Profile · Review placeholder",
-        "status": "Verified Review Feed Ready"
-      }
-    ]
+    "items": customerReviews
   },
   "bookingCta": {
     "variant": "centered",
@@ -223,11 +127,13 @@ export const reviewsPageData = {
       "socials": [
         {
           "label": "Facebook",
-          "icon": "facebook"
+          "icon": "facebook",
+          "href": businessFacebookUrl
         },
         {
-          "label": "Website",
-          "icon": "globe"
+          "label": "Instagram",
+          "icon": "instagram",
+          "href": businessInstagramUrl
         }
       ]
     },

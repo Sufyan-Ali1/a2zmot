@@ -14,7 +14,7 @@ export function useEnquirySubmission(type: "contact" | "fleet") {
   async function submit(form: HTMLFormElement) {
     if (busy.current || !form.reportValidity()) return;
     const data = new FormData(form);
-    if (!data.get("captchaId") || !data.get("captchaAnswer")) { setStatus("Please answer the addition question before sending your enquiry."); return; }
+    if (!data.get("captchaAnswer")) { setStatus("Please answer the addition question before sending your enquiry."); return; }
     const values = buildContactPayload(data, type);
     busy.current = true;
     setPending(true);
@@ -23,7 +23,7 @@ export function useEnquirySubmission(type: "contact" | "fleet") {
     try {
       const response = await fetch("/api/forms/contact", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, website: String(data.get("website") ?? ""), captchaId: data.get("captchaId"), captchaAnswer: data.get("captchaAnswer") }),
+        body: JSON.stringify({ ...values, website: String(data.get("website") ?? "") }),
         signal: AbortSignal.timeout(30_000),
       });
       const result = await response.json();

@@ -1,4 +1,5 @@
-import { businessAddressLines } from "@/data/business";
+import { featuredReviews } from "@/data/customer-reviews";
+import { businessAddressLines, businessFacebookUrl, businessInstagramUrl } from "@/data/business";
 import type { FaqSectionProps } from "@/components/FaqSection/FaqSection.types";
 import type { HeroProps } from "@/components/Hero/Hero.types";
 import type { ProcessSectionProps } from "@/components/ProcessSection/ProcessSection";
@@ -134,23 +135,7 @@ export const servicesData = {
       "label": "Read More Reviews",
       "href": "/reviews"
     },
-    "items": [
-      {
-        "id": "review-slot-1",
-        "name": "Google Review Slot 1",
-        "text": "Connect your A2Z MOT Testing Google Business Profile to display genuine customer reviews, ratings, and review dates here."
-      },
-      {
-        "id": "review-slot-2",
-        "name": "Google Review Slot 2",
-        "text": "Genuine motorist feedback from Bishop’s Stortford will appear here once your Google reviews are provided."
-      },
-      {
-        "id": "review-slot-3",
-        "name": "Google Review Slot 3",
-        "text": "This space is reserved for authentic customer testimonials about MOT testing, servicing, and repairs."
-      }
-    ]
+    "items": featuredReviews.services
   },
   "closingCta": {
     "variant": "centered",
@@ -434,11 +419,13 @@ export const servicesData = {
       "socials": [
         {
           "label": "Facebook",
-          "icon": "facebook"
+          "icon": "facebook",
+          "href": businessFacebookUrl
         },
         {
-          "label": "Website",
-          "icon": "globe"
+          "label": "Instagram",
+          "icon": "instagram",
+          "href": businessInstagramUrl
         }
       ]
     },

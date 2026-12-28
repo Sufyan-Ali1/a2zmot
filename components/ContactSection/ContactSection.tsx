@@ -4,8 +4,9 @@ import { useId, type FormEvent } from "react";
 import { useEnquirySubmission } from "@/components/EnquiryForm/useEnquirySubmission";
 import { MathCaptcha } from "@/components/EnquiryForm/MathCaptcha";
 import { Honeypot } from "@/components/EnquiryForm/Honeypot";
+import { AppointmentDateTime } from "@/components/EnquiryForm/AppointmentDateTime";
 import { AddressLink } from "@/components/AddressLink/AddressLink";
-import { MotDatePicker, todayInLondon } from "@/components/MotDatePicker/MotDatePicker";
+import { minimumAppointmentDateTime } from "@/lib/enquiries/appointment-date";
 import { ContactIcon } from "./ContactIcon";
 import type { ContactSectionProps } from "./ContactSection.types";
 import styles from "./ContactSection.module.css";
@@ -16,8 +17,8 @@ export function ContactSection({ eyebrow, title, description, services, contact,
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const dateInput = event.currentTarget.elements.namedItem("appointmentDate") as HTMLInputElement;
-    dateInput.min = todayInLondon();
+    const dateInput = event.currentTarget.elements.namedItem("appointmentDateTime") as HTMLInputElement;
+    dateInput.min = minimumAppointmentDateTime();
     if (!event.currentTarget.reportValidity()) return;
     void enquiry.submit(event.currentTarget);
   }
@@ -69,7 +70,7 @@ export function ContactSection({ eyebrow, title, description, services, contact,
                 <input className={styles.vehicleInput} id={`${id}-registration`} name="registration" placeholder="E.G. AB12 CDE" required maxLength={15} pattern=".*\S.*" />
               </div>
               <div className={`${styles.field} ${styles.message}`}>
-                <MotDatePicker required={true} />
+                <AppointmentDateTime />
               </div>
               <div className={`${styles.field} ${styles.message}`}>
                 <label htmlFor={`${id}-message`}>Your Message (optional)</label>

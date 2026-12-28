@@ -1,4 +1,4 @@
-import { businessAddressLines, businessAddress, businessDirectionsUrl } from "@/data/business";
+import { businessAddressLines, businessAddress, businessDirectionsUrl, businessFacebookUrl, businessInstagramUrl } from "@/data/business";
 import type { ContactSectionProps } from "@/components/ContactSection/ContactSection.types";
 import type { ContactInformationProps } from "@/components/ContactInformation/ContactInformation.types";
 import type { GarageLocationProps } from "@/components/GarageLocation/GarageLocation.types";
@@ -194,11 +194,13 @@ export const contactPageData = {
       "socials": [
         {
           "label": "Facebook",
-          "icon": "facebook"
+          "icon": "facebook",
+          "href": businessFacebookUrl
         },
         {
-          "label": "Website",
-          "icon": "globe"
+          "label": "Instagram",
+          "icon": "instagram",
+          "href": businessInstagramUrl
         }
       ]
     },

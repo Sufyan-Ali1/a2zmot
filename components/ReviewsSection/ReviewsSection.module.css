@@ -6,11 +6,11 @@
 .card { display: flex; flex-direction: column; min-width: 0; padding: 24px; border: 1px solid #dce5ef; border-radius: 16px; background: #fff; box-shadow: 0 8px 20px rgb(0 45 75 / 5%); }
 .identity { display: flex; align-items: center; gap: 8px; }
 .avatar { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: #eaf6fd; font-size: 1.125rem; font-weight: 600; }
-.identity h3 { margin: 0; font-size: 1.125rem; font-weight: 600; line-height: 24px; }
+.identity h3 { margin: 0; font-size: 1.125rem; font-weight: 600; line-height: 24px; overflow-wrap: anywhere; }
 .subtitle { margin: 0; color: #596679; font-size: .8125rem; line-height: 20px; }
 .google { margin-left: auto; color: #4285f4; font-size: 28px; font-weight: 700; }
 .stars { margin-top: 16px; color: #ffb52d; font-size: 20px; line-height: 24px; }
-.text { flex: 1; margin: 8px 0 16px; color: #596679; font-size: 1rem; line-height: 24px; }
+.text { flex: 1; margin: 16px 0; color: #596679; font-size: 1rem; line-height: 24px; overflow-wrap: anywhere; white-space: pre-line; }
 .status { margin: 0; padding-top: 12px; border-top: 1px solid #dce5ef; color: #596679; font-size: .75rem; font-weight: 600; line-height: 20px; letter-spacing: .025em; }
 .footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 40px; }
 .dots { display: flex; align-items: center; gap: 4px; }

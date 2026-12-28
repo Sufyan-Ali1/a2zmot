@@ -26,11 +26,11 @@ export function ReviewsGrid({ label, emptyMessage, items }: ReviewsGridProps) {
               </div>
               <GoogleMark />
             </header>
-            <div className={styles.stars} role={item.rating ? "img" : undefined} aria-label={item.rating ? `${item.rating} / 5` : undefined} aria-hidden={item.rating ? undefined : true}>
+            {item.rating && <div className={styles.stars} role="img" aria-label={`${item.rating} / 5`}>
               {Array.from({ length: 5 }, (_, index) => <span key={index} className={item.rating && index >= item.rating ? styles.unfilled : undefined}>★</span>)}
-            </div>
+            </div>}
             <p className={styles.text}>{item.text}</p>
-            <p className={styles.status}>{item.status}</p>
+            {item.status && <p className={styles.status}>{item.status}</p>}
           </article>
         ))}
         {items.length === 0 && <p className={styles.empty}>{emptyMessage}</p>}
